@@ -27,7 +27,9 @@
     "render:campo": "remotion render ElCampo out/el-campo.mp4 --gl=angle --concurrency=1",
     "render:campo:sin-placa": "remotion render ElCampo out/el-campo.mp4 --gl=swangle --concurrency=1",
     "render:arrendar": "remotion render ArrendarCampo out/arrendar-campo.mp4 --gl=angle --concurrency=1",
-    "render:arrendar:sin-placa": "remotion render ArrendarCampo out/arrendar-campo.mp4 --gl=swangle --concurrency=1"
+    "render:arrendar:sin-placa": "remotion render ArrendarCampo out/arrendar-campo.mp4 --gl=swangle --concurrency=1",
+    "render:2800:cine": "remotion render MasDe2800Cine out/mas-de-2800-avisos-v2.mp4 --gl=angle --concurrency=1",
+    "render:2800:cine:sin-placa": "remotion render MasDe2800Cine out/mas-de-2800-avisos-v2.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

@@ -1,3 +1,4 @@
+import {DURACION_2800_CINE, MasDe2800Cine} from './MasDe2800Cine';
 import {ArrendarCampo, DURACION_ARRENDAR} from './ArrendarCampo';
 import {DURACION_EL_CAMPO, ElCampo} from './ElCampo';
 import {DURACION_MUESTRA, MuestraEstudio} from './MuestraEstudio';
@@ -118,6 +119,14 @@ export const RemotionRoot = () => {
 			id="ArrendarCampo"
 			component={ArrendarCampo}
 			durationInFrames={DURACION_ARRENDAR}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="MasDe2800Cine"
+			component={MasDe2800Cine}
+			durationInFrames={DURACION_2800_CINE}
 			fps={30}
 			width={1080}
 			height={1920}

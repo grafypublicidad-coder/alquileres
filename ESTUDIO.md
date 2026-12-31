@@ -45,3 +45,12 @@ Look de "Alquilar o arrendar un campo" (`ArrendarCampo`), tomado del reel que pa
 - Texto: etiqueta chica, título grande con una palabra en naranja y renglones que entran con la voz.
 - Voz: `herramientas/acomodar-voz.py` corta la grabación en los silencios y pone cada frase en su cuadro. Los cuadros tienen que coincidir con los de `ArrendarCampo.tsx`. Para otra voz, medir de nuevo.
 - Cuadros usados: 0:6 2.5:101 6:214 8.32:304 11.44:404 15.5:529 17.15:587 18.1:640 19.12:685 20.03:727 21:774 22.56:867 24.48:958 27.76:1074 30.32:1172 31.44:1208 (total 1296).
+
+## Cine de día (`src/piezasDia.ts`)
+Es el mismo cine, con el tono alegre que pidió Ivan. Sale en "Más de 2.800 avisos", segunda versión (`MasDe2800Cine`).
+- `dia(...)` arma el sol alto de frente y `cielo(...)` devuelve el `Aire` claro: cielo dorado, nubes blancas, casi sin brillo ni viñeta. Los cambios de toma abren con un golpe de luz (`abre` mayor que 1), no desde oscuro.
+- `Aire` suma `vineta`, `abre` y `nubes`. Los valores de fábrica son los del cine nocturno, así los videos anteriores salen iguales.
+- `brillo` tiene que quedar bajo (0,05): con papeles y paredes blancas, más brillo deja todo lechoso.
+- Texto en tinta y naranja hondo sobre un velo claro. `papeles()` hace avisos de muestra sin precio; `dFicha` usa el aviso real de Coronel Du Graty de `avisos.json`.
+- Voz en `public/voz/avisos-2800.wav`. Cuadros usados: 0:4 4.96:158 5.76:194 6.4:230 7.28:266 7.92:302 8.88:342 9.84:380 11.2:428 13.6:520 14.48:556 15.52:600 16.88:654 19.2:730 21.76:824 23.12:874 24.48:926 26:974 28.2:1054 30.08:1120 30.8:1146 31.92:1196 32.6:1220 33.5:1272 34.56:1310 36.08:1374 37.08:1412 (total 1500).
+- Cada suelo lleva `customProgramCacheKey`: sin esa clave, al renderizar todo seguido los lotes salen lisos, aunque en cuadros sueltos se vean bien.

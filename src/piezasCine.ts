@@ -9,22 +9,22 @@ import {caja, camioneta, casa, mat, poner} from './piezas';
 import {molino, persona, sembradora, tractor} from './piezasCampo';
 import {barra} from './piezasVenta';
 
-type V3 = [number, number, number];
-const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export type V3 = [number, number, number];
+export const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const tope = (x: number) => Math.min(1, Math.max(0, x));
 export const suave = (x: number) => tope(x) ** 2 * (3 - 2 * tope(x));
-const frena = (x: number) => 1 - (1 - tope(x)) ** 3;
-const mez = (a: number, b: number, k: number) => a + (b - a) * k;
-const mez3 = (a: V3, b: V3, k: number) => v3(mez(a[0], b[0], k), mez(a[1], b[1], k), mez(a[2], b[2], k));
-const az = (i: number, s = 0) => Math.abs(Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1; // azar fijo
-const luzPura = (color: string, k: number, extra: THREE.MeshBasicMaterialParameters = {}) => {
+export const frena = (x: number) => 1 - (1 - tope(x)) ** 3;
+export const mez = (a: number, b: number, k: number) => a + (b - a) * k;
+export const mez3 = (a: V3, b: V3, k: number) => v3(mez(a[0], b[0], k), mez(a[1], b[1], k), mez(a[2], b[2], k));
+export const az = (i: number, s = 0) => Math.abs(Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1; // azar fijo
+export const luzPura = (color: string, k: number, extra: THREE.MeshBasicMaterialParameters = {}) => {
 	const m = new THREE.MeshBasicMaterial({...extra});
 	m.color.set(color).multiplyScalar(k);
 	return m;
 };
-const halo = (color: string, k: number, extra: THREE.MeshBasicMaterialParameters = {}) => luzPura(color, k, {transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, ...extra});
+export const halo = (color: string, k: number, extra: THREE.MeshBasicMaterialParameters = {}) => luzPura(color, k, {transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, ...extra});
 
-const nueva = (sol: V3, color: string, fuerza: number, relleno: number, sombra: number, centro: V3 = [0, 0, 0]) => {
+export const nueva = (sol: V3, color: string, fuerza: number, relleno: number, sombra: number, centro: V3 = [0, 0, 0]) => {
 	const escena = new THREE.Scene();
 	const lente = new THREE.PerspectiveCamera(36, ANCHO / ALTO, 1.5, 9000);
 	lente.up.set(0, 0, 1);
@@ -44,10 +44,11 @@ const nueva = (sol: V3, color: string, fuerza: number, relleno: number, sombra: 
 };
 
 // ---- Suelo dibujado por cálculo: lotes, surcos, caminos, manchas y terrones ----
-const L = 300; // lado de cada lote
-const CAM = 11; // ancho del camino
-const terreno = (o: {lotes?: boolean; color?: string; ocioso?: boolean} = {}) => {
+export const L = 300; // lado de cada lote
+export const CAM = 11; // ancho del camino
+export const terreno = (o: {lotes?: boolean; color?: string; ocioso?: boolean; tonos?: string[]} = {}) => {
 	const {lotes = true, color = mezcla(C.ladrillo, C.tinta, 0.35), ocioso = true} = o;
+	const tn = o.tonos ?? [mezcla(C.monte, C.tinta, 0.25), mezcla(C.sol, C.ladrillo, 0.45), mezcla(C.ladrillo, C.tinta, 0.45), mezcla(C.monte, C.sol, 0.3), mezcla(C.arena, C.ladrillo, 0.45)];
 	const m = new THREE.MeshStandardMaterial({color, roughness: 1});
 	const lin = (c: string) => `vec3(${new THREE.Color(c).toArray().map((x) => x.toFixed(4)).join(',')})`;
 	m.onBeforeCompile = (s) => {
@@ -64,7 +65,7 @@ vec3 suelo(vec2 p){
 	vec2 q = p / ${L.toFixed(1)} + 0.5; vec2 id = floor(q); vec2 f = (fract(q) - 0.5) * ${L.toFixed(1)};
 	float r = h2(id + 3.7), g = h2(id + 11.3);
 	float borde = min(${(L / 2).toFixed(1)} - abs(f.x), ${(L / 2).toFixed(1)} - abs(f.y));
-	c = r < 0.24 ? ${lin(mezcla(C.monte, C.tinta, 0.25))} : r < 0.46 ? ${lin(mezcla(C.sol, C.ladrillo, 0.45))} : r < 0.62 ? ${lin(mezcla(C.ladrillo, C.tinta, 0.45))} : r < 0.8 ? ${lin(mezcla(C.monte, C.sol, 0.3))} : ${lin(mezcla(C.arena, C.ladrillo, 0.45))};
+	c = r < 0.24 ? ${lin(tn[0])} : r < 0.46 ? ${lin(tn[1])} : r < 0.62 ? ${lin(tn[2])} : r < 0.8 ? ${lin(tn[3])} : ${lin(tn[4])};
 	float dir = g < 0.5 ? f.x : f.y; float ancho = 5.0 + 3.0 * r;
 	float su = sin(dir * 6.2832 / ancho); float ve = smoothstep(ancho * 0.7, ancho * 0.16, px);
 	float pasada = 0.5 + 0.5 * sin(dir * 6.2832 / 46.0);
@@ -99,7 +100,7 @@ const conColor = (geo: THREE.BufferGeometry, f: (i: number) => THREE.Color) => {
 const VERDES = [mezcla(C.monte, C.tinta, 0.35), C.monte, mezcla(C.monte, C.sol, 0.25)].map((c) => new THREE.Color(c));
 const CORTEZA = new THREE.Color(mezcla(C.ladrillo, C.tinta, 0.62));
 // Árbol del monte: tronco que se abre y copa ancha y rala.
-const arbolMonte = (hojas: number, semilla: number, talla = 1) => {
+export const arbolMonte = (hojas: number, semilla: number, talla = 1) => {
 	const g = new THREE.Group();
 	const partes: THREE.BufferGeometry[] = [];
 	const copas: [THREE.Vector3, number][] = [];
@@ -146,7 +147,7 @@ const arbolMonte = (hojas: number, semilla: number, talla = 1) => {
 	return mergeGeometries([...partes, h]);
 };
 const vegetal = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95, side: THREE.DoubleSide});
-const copias = (geo: THREE.BufferGeometry, donde: [number, number, number][], sombra = true) => {
+export const copias = (geo: THREE.BufferGeometry, donde: [number, number, number][], sombra = true) => {
 	const o = new THREE.InstancedMesh(geo, vegetal(), donde.length);
 	const m = new THREE.Matrix4();
 	donde.forEach(([x, y, e], i) => o.setMatrixAt(i, m.compose(v3(x, y, 0), new THREE.Quaternion().setFromAxisAngle(v3(0, 0, 1), az(i, 21) * 6.28), v3(e, e, e * (0.85 + 0.3 * az(i, 22))))));
@@ -155,7 +156,7 @@ const copias = (geo: THREE.BufferGeometry, donde: [number, number, number][], so
 	o.frustumCulled = false;
 	return o;
 };
-const mata = (hojas: number, alto: number, tonos: string[], abre = 0.35) => {
+export const mata = (hojas: number, alto: number, tonos: string[], abre = 0.35) => {
 	const ps = Array.from({length: hojas}, (_, i) => {
 		const g = new THREE.ConeGeometry(0.3, alto * (0.6 + 0.4 * az(i, 31)), 3, 1, true).rotateX(Math.PI / 2);
 		g.translate(0, 0, alto * 0.35);
@@ -167,10 +168,10 @@ const mata = (hojas: number, alto: number, tonos: string[], abre = 0.35) => {
 	});
 	return mergeGeometries(ps);
 };
-const TRIGO = [mezcla(C.sol, C.ladrillo, 0.3), mezcla(C.naranja, C.ladrillo, 0.4), C.sol];
-const YUYO = [mezcla(C.monte, C.tinta, 0.2), mezcla(C.monte, C.sol, 0.3), mezcla(C.ladrillo, C.arena, 0.4)];
+export const TRIGO = [mezcla(C.sol, C.ladrillo, 0.3), mezcla(C.naranja, C.ladrillo, 0.4), C.sol];
+export const YUYO = [mezcla(C.monte, C.tinta, 0.2), mezcla(C.monte, C.sol, 0.3), mezcla(C.ladrillo, C.arena, 0.4)];
 // Árboles en los bordes de los lotes, sin tapar el del medio.
-const cortinas = (n: number, limpio = 1) => {
+export const cortinas = (n: number, limpio = 1) => {
 	const d: [number, number, number][] = [];
 	for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
 		if (az(i * 7 + j, 41) < 0.42 || (Math.abs(i) < limpio && Math.abs(j) < limpio + 1)) continue;
@@ -186,7 +187,7 @@ const cortinas = (n: number, limpio = 1) => {
 };
 
 // Contorno de luz que se va dibujando alrededor de un lote. k = 0 a 1.
-const cerco = (g: THREE.Object3D, lado: number, alto: number, color: string, fuerza: number, grosor = 1.6) => {
+export const cerco = (g: THREE.Object3D, lado: number, alto: number, color: string, fuerza: number, grosor = 1.6) => {
 	const m = halo(color, fuerza * 0.32);
 	m.onBeforeCompile = (s) => {
 		s.vertexShader = 'varying vec2 vU;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = uv;');
@@ -240,7 +241,7 @@ const faros = (g: THREE.Object3D, x: number, ys: number[], z: number, k = 1, lar
 		g.add(s, s.target);
 	}
 };
-const polvo = (g: THREE.Object3D, n: number, color: string, tam: number) => {
+export const polvo = (g: THREE.Object3D, n: number, color: string, tam: number) => {
 	const c = document.createElement('canvas');
 	c.width = c.height = 64;
 	const x = c.getContext('2d')!;
@@ -354,13 +355,13 @@ export const eTractor = (): Escena => {
 };
 
 // ---- 3. Mapa del Chaco de noche ----
-const S = 230; // unidades por grado
-const COSLAT = Math.cos((27.4 * Math.PI) / 180);
-const enMapa = (lng: number, lat: number): [number, number] => [(lng + 60.93) * COSLAT * S, (lat + 27.45) * S];
-const PUEBLOS: [string, number, number, number, number][] = [ // nombre, lng, lat, corrimiento del rótulo
+export const S = 230; // unidades por grado
+export const COSLAT = Math.cos((27.4 * Math.PI) / 180);
+export const enMapa = (lng: number, lat: number): [number, number] => [(lng + 60.93) * COSLAT * S, (lat + 27.45) * S];
+export const PUEBLOS: [string, number, number, number, number][] = [ // nombre, lng, lat, corrimiento del rótulo
 	['Villa Ángela', -60.7165, -27.5738, 2, 13], ['Coronel Du Graty', -60.909, -27.682, 24, -14], ['Santa Sylvina', -61.1352, -27.8321, 40, -1], ['Charata', -61.1872, -27.2141, 27, 2], ['General Pinedo', -61.2838, -27.3263, 41, 0], ['Las Breñas', -61.0817, -27.0897, 34, 2], ['Hermoso Campo', -61.3442, -27.6083, 41, 8],
 ];
-const arco = (a: [number, number], b: [number, number], alto: number, color: string, k: number, r = 0.42) => {
+export const arco = (a: [number, number], b: [number, number], alto: number, color: string, k: number, r = 0.42) => {
 	const c = new THREE.QuadraticBezierCurve3(v3(...a, 9), v3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 9 + alto), v3(...b, 9));
 	const geo = new THREE.TubeGeometry(c, 60, r, 6);
 	const o = new THREE.Mesh(geo, luzPura(color, k));

@@ -9,7 +9,7 @@ const METAL = mezcla(C.gris, C.arena, 0.55);
 const PUERTA = mezcla(C.ladrillo, C.tinta, 0.35);
 
 // Departamentos de dos plantas con el cartel de alquiler
-const mAlquiler = () => {
+export const mAlquiler = () => {
 	const {g, s} = base(VEREDA);
 	caja(s, 98, 26, 0.5, 0, 22, 0.2, PASTO);
 	const e = new THREE.Group();

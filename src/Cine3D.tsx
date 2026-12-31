@@ -20,10 +20,13 @@ export type Aire = {
 	apertura: number; // píxeles de desenfoque, 0 = todo nítido
 	brillo: number;
 	exposicion: number;
+	vineta: number; // oscuro en los bordes
+	abre: number; // exposición con que arranca la toma: menos de 1 abre desde oscuro, más de 1 desde un golpe de luz
+	nubes: number; // 0 = nubes a contraluz, 1 = nubes blancas de día
 };
 export const AIRE: Aire = {
 	sol: [0.2, 1, 0.12], disco: 0, cenit: C.tinta, horizonte: mezcla(C.tinta, C.ladrillo, 0.5), resplandor: C.naranja, nivel: 0.25,
-	bruma: 0.0012, techo: 40, estrellas: 0, foco: 200, apertura: 0, brillo: 0.7, exposicion: 1,
+	bruma: 0.0012, techo: 40, estrellas: 0, foco: 200, apertura: 0, brillo: 0.7, exposicion: 1, vineta: 0.95, abre: 0.25, nubes: 0,
 };
 export type Escena = {escena: THREE.Scene; lente: THREE.PerspectiveCamera; mover: (t: number, dur: number) => Partial<Aire>};
 export type TomaCine = {f: number; id: string; crear: () => Escena | Promise<Escena>; t0?: number}; // t0: cuadro propio con que arranca, si sigue una escena anterior
@@ -53,14 +56,14 @@ const revelador = (r: THREE.WebGLRenderer) => {
 	const conAire = rt();
 	const b = [4, 12].map((e) => [rt(e), rt(e)]);
 	const aire = pase(`
-uniform sampler2D tC, tD; uniform mat4 inv; uniform vec3 ojo, sol, cenit, horizonte, resplandor; uniform float nivel, bruma, techo, disco, estrellas, t;
+uniform sampler2D tC, tD; uniform mat4 inv; uniform vec3 ojo, sol, cenit, horizonte, resplandor; uniform float nivel, bruma, techo, disco, estrellas, nubes, t;
 vec3 cielo(vec3 rd){
 	float h = max(rd.z, 0.0), s = max(dot(rd, sol), 0.0);
 	vec3 c = mix(horizonte, cenit, pow(clamp(h * 1.7, 0.0, 1.0), 0.55)) * nivel;
 	c += resplandor * nivel * (pow(s, 6.0) * 0.8 + pow(s, 60.0) * 1.6) * exp(-h * 2.2);
 	vec2 q = rd.xy / (h + 0.09);
 	float nube = smoothstep(0.46, 0.78, fbm(q * vec2(0.45, 1.5) + t * 0.0012)) * smoothstep(0.0, 0.12, h);
-	c = mix(c, c * 0.45 + resplandor * nivel * (0.15 + 1.5 * pow(s, 5.0)), nube * 0.75);
+	c = mix(c, mix(c * 0.45 + resplandor * nivel * (0.15 + 1.5 * pow(s, 5.0)), vec3(1.5, 1.47, 1.42) * nivel, nubes), nube * 0.75);
 	c += (vec3(1.0, 0.72, 0.36) * disco) * smoothstep(0.99935, 0.99962, s) * (1.0 - 0.5 * nube);
 	vec2 e = vec2(atan(rd.x, rd.y), rd.z) * 95.0; vec2 ce = floor(e), fe = fract(e) - 0.5; float he = h21(ce);
 	c += estrellas * step(0.86, he) * smoothstep(0.13, 0.0, length(fe - (vec2(h21(ce+3.1), h21(ce+7.7)) - 0.5) * 0.6)) * (0.5 + 0.5 * sin(t * 0.13 + he * 90.0)) * smoothstep(0.03, 0.3, h) * (1.0 - nube);
@@ -77,11 +80,11 @@ void main(){
 	float sc = max(dot(rd, sol), 0.0);
 	vec3 col = (horizonte * 0.75 + resplandor * (0.12 + 1.5 * pow(sc, 5.0))) * nivel;
 	gl_FragColor = vec4(s.rgb * T + col * (1.0 - T), L);
-}`, {tC: crudo.texture, tD: crudo.depthTexture, inv: new THREE.Matrix4(), ojo: new THREE.Vector3(), sol: new THREE.Vector3(), cenit: new THREE.Color(), horizonte: new THREE.Color(), resplandor: new THREE.Color(), nivel: 1, bruma: 0, techo: 1, disco: 0, estrellas: 0, t: 0});
+}`, {tC: crudo.texture, tD: crudo.depthTexture, inv: new THREE.Matrix4(), ojo: new THREE.Vector3(), sol: new THREE.Vector3(), cenit: new THREE.Color(), horizonte: new THREE.Color(), resplandor: new THREE.Color(), nivel: 1, bruma: 0, techo: 1, disco: 0, estrellas: 0, nubes: 0, t: 0});
 	const corte = pase(`uniform sampler2D tC; void main(){ vec3 c = vec3(0.0); for(int i=0;i<4;i++){ vec2 o = (vec2(float(i%2), float(i/2)) - 0.5) * 2.0 / vec2(${ANCHO}.0, ${ALTO}.0); c += min(texture2D(tC, vUv + o).rgb, vec3(14.0)); } c *= 0.25; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(0.55, 1.5, l), 1.0); }`, {tC: conAire.texture});
 	const borroso = pase(`uniform sampler2D tC; uniform vec2 paso; void main(){ vec3 c = vec3(0.0); float s = 0.0; for(int i=-8;i<=8;i++){ float g = exp(-float(i*i) / 26.0); c += texture2D(tC, vUv + paso * float(i)).rgb * g; s += g; } gl_FragColor = vec4(c / s, 1.0); }`, {tC: null, paso: new THREE.Vector2()});
 	const fin = pase(`
-uniform sampler2D tC, b0, b1; uniform float foco, apertura, brillo, expo, t;
+uniform sampler2D tC, b0, b1; uniform float foco, apertura, brillo, expo, vineta, t;
 float coc(float d){ return clamp(abs(d - foco) / max(d, 1.0) * apertura * 2.0, 0.0, apertura); }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
 void main(){
@@ -97,13 +100,13 @@ void main(){
 		c = s / w;
 	}
 	c += (texture2D(b0, vUv).rgb * 0.55 + texture2D(b1, vUv).rgb * 0.75) * brillo;
-	vec2 u = vUv - vec2(0.5, 0.46); c *= 1.0 - 0.95 * smoothstep(0.25, 0.95, length(u * vec2(0.95, 1.05)));
+	vec2 u = vUv - vec2(0.5, 0.46); c *= 1.0 - vineta * smoothstep(0.25, 0.95, length(u * vec2(0.95, 1.05)));
 	c = aces(c * expo);
 	c = mix(c, c * c * (3.0 - 2.0 * c), 0.25);
 	c = mix(12.92 * c, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
 	c += (h21(gl_FragCoord.xy + fract(t * 0.137) * 311.0) - 0.5) * 0.026;
 	gl_FragColor = vec4(c, 1.0);
-}`, {tC: conAire.texture, b0: b[0][0].texture, b1: b[1][0].texture, foco: 1, apertura: 0, brillo: 1, expo: 1, t: 0});
+}`, {tC: conAire.texture, b0: b[0][0].texture, b1: b[1][0].texture, foco: 1, apertura: 0, brillo: 1, expo: 1, vineta: 0.95, t: 0});
 	const quad = new FullScreenQuad();
 	const dibujar = (m: THREE.ShaderMaterial, a: THREE.WebGLRenderTarget | null) => {
 		quad.material = m;
@@ -120,7 +123,7 @@ void main(){
 		u.ojo.value.copy(e.lente.position);
 		u.sol.value.set(...a.sol).normalize();
 		for (const k of ['cenit', 'horizonte', 'resplandor'] as const) u[k].value.set(a[k]);
-		for (const k of ['nivel', 'bruma', 'techo', 'disco', 'estrellas'] as const) u[k].value = a[k];
+		for (const k of ['nivel', 'bruma', 'techo', 'disco', 'estrellas', 'nubes'] as const) u[k].value = a[k];
 		u.t.value = t;
 		dibujar(aire, conAire);
 		dibujar(corte, b[0][0]);
@@ -143,6 +146,7 @@ void main(){
 		Object.assign(fin.uniforms.apertura, {value: a.apertura});
 		Object.assign(fin.uniforms.brillo, {value: a.brillo});
 		Object.assign(fin.uniforms.expo, {value: a.exposicion});
+		Object.assign(fin.uniforms.vineta, {value: a.vineta});
 		fin.uniforms.t.value = t;
 		dibujar(fin, null);
 	};
@@ -186,7 +190,7 @@ export const Cine3D: React.FC<{frame: number; tomas: TomaCine[]; fin: number}> =
 			if (vigente) {
 				const t = frame - p.f;
 				const a = {...AIRE, ...e.mover(t + (p.t0 ?? 0), (tomas[i + 1]?.f ?? fin) - p.f + (p.t0 ?? 0))};
-				if (i && !p.t0) a.exposicion *= Math.min(1, 0.25 + t * 0.15); // cada toma abre desde oscuro
+				if (i && !p.t0) a.exposicion *= a.abre < 1 ? Math.min(1, a.abre + t * 0.15) : Math.max(1, a.abre - t * 0.12);
 				motor.current.revelar(e, a, frame);
 			}
 			continueRender(h);

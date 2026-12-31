@@ -67,6 +67,8 @@ Composición `PublicaPorWhatsApp`. Se hace con `npm run render:whatsapp` (o `npm
 Composición `MasDe2800`. Se hace con `npm run render:2800` (o `npm run render:2800:sin-placa`) y sale en `out/mas-de-2800-avisos.mp4`.
 - `src/MasDe2800.tsx`: las tomas, con el guion en cuadros arriba de todo. `src/piezasAvisos.ts`: departamentos, herramientas y "la tarde mirando el celu".
 - El número "más de 2.800" es del texto de Ivan; el repositorio no tiene la fuente.
+
+Segunda versión, de día y con voz (50 s): composición `MasDe2800Cine`, `npm run render:2800:cine` (o `npm run render:2800:cine:sin-placa`), sale en `out/mas-de-2800-avisos-v2.mp4`. Tomas y textos en `src/MasDe2800Cine.tsx`, escenas en `src/piezasDia.ts`. Los 2.800 puntos del mapa y los avisos de papel son de muestra; el de $250.000 es real (`public/data/avisos.json`).
 - La ficha con precio es el monoambiente real de Du Graty de `avisos.json`. Los pines y las demás tarjetas son ilustrativos.
 
 ## Video "Un local para tu emprendimiento" (33 s)
