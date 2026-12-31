@@ -218,8 +218,10 @@ const armar = async (): Promise<Ciudad> => {
 	const piso = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), mat(MESA, {roughness: 1}));
 	piso.receiveShadow = true;
 	escena.add(piso);
+	let capa = 0; // cada capa del suelo un poco más cerca: de lejos no titilan
 	const plano = (geo: THREE.BufferGeometry, color: string) => {
-		const o = new THREE.Mesh(geo, mat(color, {roughness: 1}));
+		capa++;
+		const o = new THREE.Mesh(geo, mat(color, {roughness: 1, polygonOffset: true, polygonOffsetFactor: -capa / 12, polygonOffsetUnits: -capa * 3}));
 		o.receiveShadow = true;
 		escena.add(o);
 	};
@@ -315,7 +317,8 @@ float ci = cu - 1.0; transformed.z *= 1.0 + 2.4 * ci * ci * ci + 1.4 * ci * ci; 
 			luz.position.copy(lejos).multiplyScalar(r * 2.2 + 120).add(luz.target.position);
 			Object.assign(k, {left: -r, right: r, top: r, bottom: -r, near: 1, far: r * 5 + 260});
 			k.updateProjectionMatrix();
-			luz.shadow.normalBias = r / 1400;
+			lente.near = r > 150 ? 40 : r > 80 ? 8 : 1.5;
+			luz.shadow.normalBias = r / 420;
 			luz.shadow.bias = -r / 1100 / (r * 5 + 260);
 		},
 		crecer: (r) => (crece.value = r),
@@ -870,7 +873,7 @@ const llega = async (): Promise<Escena> => {
 	quien.add(va);
 	quien.scale.setScalar(0.105);
 	quien.rotation.z = -1.25; // camina hacia -x: hacia la facultad
-	const l = llamada('UNCAUS', 6.5, 9);
+	const l = llamada('UNCAUS', 6, 5.5);
 	l.g.position.set(-45, 208, 8);
 	const ver = c.propio(quien, l.g);
 	return {escena: c.escena, lente: c.lente, mover: (t, dur) => {
@@ -879,7 +882,7 @@ const llega = async (): Promise<Escena> => {
 		c.crecer(1e5);
 		c.transito(t + 900);
 		const x = 41 - t * 0.05;
-		quien.position.set(x, 240.5, 0.4 + 0.045 * Math.abs(Math.sin(t * 0.3)));
+		quien.position.set(x, 240.5, 0.31 + 0.02 * Math.abs(Math.sin(t * 0.3)));
 		quien.rotation.y = 0;
 		p.rotation.y = 0.04 * Math.sin(t * 0.3);
 		va.rotation.y = 0.03 * Math.sin(t * 0.3 + 1);
@@ -887,7 +890,7 @@ const llega = async (): Promise<Escena> => {
 		c.enfocar(20, 232, 34);
 		l.crecer(frena((t - 4) / 14));
 		mirar(c.lente, v3(x + mez(5.2, 6.6, k), mez(242.5, 244.2, k), mez(1.7, 2.6, k)), v3(x - 12, mez(236, 234.5, k), 1.5), 32, 0.55);
-		return claro({foco: mez(5.6, 7.6, k), apertura: 3, aoR: 0.8, bruma: 0.0003});
+		return claro({foco: mez(5.6, 7.6, k), apertura: 1.5, aoR: 0.8, bruma: 0.0003});
 	}};
 };
 // ---- Cierre: toda la maqueta ----

@@ -35,7 +35,7 @@ const PLACAS: {a: number; b: number; r: Renglon[]}[] = [
 	{a: T.torres, b: T.recibo, r: [{t: 'El más caro que vimos', l: 80, d: 8}, {t: 'cerca de la universidad', l: 80, d: 44}]},
 	{a: T.recibo, b: T.comentarios, r: [{t: '¿Y vos, cuánto', l: 92, d: 6}, {t: 'pagás de alquiler', l: 104, r: true, d: 34}, {t: 'en Sáenz Peña?', l: 92, d: 58}]},
 	{a: T.comentarios, b: T.llega, r: [{t: 'Contalo en los', l: 92, d: 8}, {t: 'comentarios', l: 148, r: true, d: 22}]},
-	{a: T.llega, b: T.cierre, r: [{t: 'Para el que llega', l: 92, d: 4}, {t: 'en marzo', l: 176, r: true, d: 26}]},
+	{a: T.llega, b: T.cierre, r: [{t: 'Para el que llega', l: 92, d: 4}, {t: 'en marzo', l: 170, r: true, d: 26}, {t: 'sepa con qué se encuentra.', l: 68, d: 49}]},
 ];
 const PRECIOS = [
 	{a: T.casa5 + 5, b: T.tres, n: 250, pie: 'Departamento a 5 cuadras'},
@@ -111,17 +111,17 @@ const Precio: React.FC<{frame: number; p: (typeof PRECIOS)[number]}> = ({frame, 
 						const v = interpolate(t, [2, 16 + i * 4], [0, 1], {...fijo, easing: Easing.out(Easing.cubic)});
 						const vueltas = 10 + Number(c);
 						return (
-							<span key={i} style={{display: 'inline-block', height: 168, overflow: 'hidden', alignSelf: 'flex-start'}}>
+							<span key={i} style={{display: 'inline-block', height: 168, overflow: 'hidden', alignSelf: 'flex-start', marginRight: -1, position: 'relative'}}>
 								<span style={{display: 'block', transform: `translateY(${-v * vueltas * 168}px)`}}>
 									{Array.from({length: vueltas + 1}, (_, n) => (
-										<span key={n} style={{...letra, display: 'block', height: 168, textAlign: 'center'}}>{n % 10}</span>
+										<span key={n} style={{...letra, letterSpacing: 0, display: 'block', height: 168, textAlign: 'center'}}>{n % 10}</span>
 									))}
 								</span>
 							</span>
 						);
 					})}
 					<span style={letra}>.000</span>
-					<span style={{marginLeft: 24, whiteSpace: 'nowrap', fontWeight: 700, fontSize: 42, color: C.solClaro}}>por mes</span>
+					<span style={{marginLeft: 12, whiteSpace: 'nowrap', fontWeight: 700, fontSize: 42, color: C.solClaro}}>por mes</span>
 				</div>
 			</div>
 		</div>

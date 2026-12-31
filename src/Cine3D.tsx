@@ -60,18 +60,20 @@ const revelador = (r: THREE.WebGLRenderer) => {
 	const rincon = rt(2);
 	const rincones = pase(`
 uniform sampler2D tD; uniform mat4 inv; uniform vec3 ojo; uniform float radio, foc;
-vec3 punto(vec2 u){ vec4 p = inv * vec4(u * 2.0 - 1.0, texture2D(tD, u).x * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+// Siempre el centro de un píxel: entre dos, el redondeo deja rayas en las paredes.
+vec3 punto(vec2 u){ vec2 T = vec2(${ANCHO}.0, ${ALTO}.0); u = (floor(u * T) + 0.5) / T; vec4 p = inv * vec4(u * 2.0 - 1.0, texture2D(tD, u).x * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
 void main(){
 	if (texture2D(tD, vUv).x >= 0.99999) { gl_FragColor = vec4(1.0); return; }
 	vec2 px = 1.0 / vec2(${ANCHO}.0, ${ALTO}.0);
-	vec3 w = punto(vUv), l = punto(vUv - vec2(px.x, 0.0)), r = punto(vUv + vec2(px.x, 0.0)), a = punto(vUv - vec2(0.0, px.y)), b = punto(vUv + vec2(0.0, px.y));
+	vec2 c = vUv + px * 0.5;
+	vec3 w = punto(c), l = punto(c - vec2(px.x, 0.0)), r = punto(c + vec2(px.x, 0.0)), a = punto(c - vec2(0.0, px.y)), b = punto(c + vec2(0.0, px.y));
 	vec3 dx = length(r - w) < length(w - l) ? r - w : w - l, dy = length(b - w) < length(w - a) ? b - w : w - a;
 	vec3 n = normalize(cross(dx, dy)); float L = length(w - ojo);
 	float rp = clamp(radio * foc / L, 3.0, 190.0), o = 0.0;
 	float g = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2832;
 	for (int i = 0; i < 18; i++) {
 		float k = (float(i) + 0.5) / 18.0; float an = g + float(i) * 2.39996;
-		vec3 v = punto(clamp(vUv + vec2(cos(an), sin(an)) * k * rp * px, 0.001, 0.999)) - w; float d = length(v);
+		vec3 v = punto(clamp(c + vec2(cos(an), sin(an)) * k * rp * px, 0.001, 0.999)) - w; float d = length(v);
 		o += max(0.0, dot(v, n) / (d + 0.0001) - 0.06) * smoothstep(radio * 1.6, radio * 0.3, d);
 	}
 	gl_FragColor = vec4(vec3(clamp(1.0 - o / 18.0 * 2.2, 0.0, 1.0)), 1.0);
