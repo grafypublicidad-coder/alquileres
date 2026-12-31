@@ -44,3 +44,9 @@ Composición `ParaNegocios`. Se hace con `npm run render:negocios` (o `npm run r
 - `src/ParaNegocios.tsx`: las tomas, con el guion en cuadros arriba de todo.
 - `src/piezas.ts`: locales, casas y vehículos en 3D (three.js). `src/Escena3D.tsx`: los apoya en el mapa con la misma cámara.
 - Los avisos, la página del teléfono y las fichas en los pueblos son ilustrativos: no marcan avisos reales ni llevan precios.
+
+## Video "Todo en un lugar" (30 s)
+
+Composición `TodoEnUnLugar`. Se hace con `npm run render:todo` (o `npm run render:todo:sin-placa`) y sale en `out/todo-en-un-lugar.mp4`.
+- `src/TodoEnUnLugar.tsx`: las tomas, con el guion en cuadros arriba de todo.
+- `src/piezasCampo.ts`: las piezas 3D del campo (cosechadora, tractor, hacienda, contratista y lotes).
