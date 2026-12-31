@@ -50,3 +50,10 @@ Composición `ParaNegocios`. Se hace con `npm run render:negocios` (o `npm run r
 Composición `TodoEnUnLugar`. Se hace con `npm run render:todo` (o `npm run render:todo:sin-placa`) y sale en `out/todo-en-un-lugar.mp4`.
 - `src/TodoEnUnLugar.tsx`: las tomas, con el guion en cuadros arriba de todo.
 - `src/piezasCampo.ts`: las piezas 3D del campo (cosechadora, tractor, hacienda, contratista y lotes).
+
+## Video "Publicá por WhatsApp" (30 s)
+
+Composición `PublicaPorWhatsApp`. Se hace con `npm run render:whatsapp` (o `npm run render:whatsapp:sin-placa`) y sale en `out/publica-por-whatsapp.mp4`.
+- `src/PublicaPorWhatsApp.tsx`: las tomas, con el guion en cuadros arriba de todo.
+- `src/piezasVenta.ts`: las piezas 3D nuevas (vendedor, reloj, teléfono, apretón de manos, vendido, moto y galpón).
+- La charla, el aviso y las fichas son ilustrativos: no llevan precios ni marcan avisos reales.

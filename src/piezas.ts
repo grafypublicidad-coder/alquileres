@@ -28,7 +28,7 @@ export const perfil = (pts: [number, number][], ancho: number, bisel = 0.35) => 
 	return geo;
 };
 
-const cartel = (texto: string, w: number, h: number, fondo: string, letra: string) => {
+export const cartel = (texto: string, w: number, h: number, fondo: string, letra: string) => {
 	const c = document.createElement('canvas');
 	c.width = 1024;
 	c.height = Math.round((1024 * h) / w);

@@ -3,6 +3,7 @@ import {AlquileresMuestra} from './AlquileresMuestra';
 import {DURACION} from './camara';
 import {DURACION_NEGOCIOS, ParaNegocios} from './ParaNegocios';
 import {DURACION_NACE, PorQueNace} from './PorQueNace';
+import {DURACION_WHATSAPP, PublicaPorWhatsApp} from './PublicaPorWhatsApp';
 import {DURACION_TODO, TodoEnUnLugar} from './TodoEnUnLugar';
 
 export const RemotionRoot = () => {
@@ -36,6 +37,14 @@ export const RemotionRoot = () => {
 			id="TodoEnUnLugar"
 			component={TodoEnUnLugar}
 			durationInFrames={DURACION_TODO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="PublicaPorWhatsApp"
+			component={PublicaPorWhatsApp}
+			durationInFrames={DURACION_WHATSAPP}
 			fps={30}
 			width={1080}
 			height={1920}
