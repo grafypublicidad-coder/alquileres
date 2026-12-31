@@ -1,3 +1,4 @@
+import {AlquilarCharataVilla, DURACION_ALQUILAR} from './AlquilarCharataVilla';
 import {DURACION_2800_CINE, MasDe2800Cine} from './MasDe2800Cine';
 import {ArrendarCampo, DURACION_ARRENDAR} from './ArrendarCampo';
 import {DURACION_EL_CAMPO, ElCampo} from './ElCampo';
@@ -127,6 +128,14 @@ export const RemotionRoot = () => {
 			id="MasDe2800Cine"
 			component={MasDe2800Cine}
 			durationInFrames={DURACION_2800_CINE}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="AlquilarCharataVilla"
+			component={AlquilarCharataVilla}
+			durationInFrames={DURACION_ALQUILAR}
 			fps={30}
 			width={1080}
 			height={1920}

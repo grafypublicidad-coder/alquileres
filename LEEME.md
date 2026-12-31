@@ -89,3 +89,9 @@ Composición `SinSorpresas`. Se hace con `npm run render:sorpresas` (o `npm run 
 - Otra visual, a pedido de Ivan: sin mapa, fondos plenos con los colores de la marca, cámara que va de un objeto a otro y letras que entran palabra por palabra.
 - `src/SinSorpresas.tsx`: el guion en cuadros, las tomas de cámara, los fondos y las frases, todo arriba. `src/Estudio3D.tsx`: el estudio 3D, sirve para otros videos. `src/piezasRevisar.ts`: los objetos.
 - El texto es el de Ivan. No lleva precios ni avisos. No usa datos de OpenStreetMap: el contorno del cierre es de Natural Earth.
+
+## Video "Alquilar en Charata y Villa Ángela" (43 s)
+Composición `AlquilarCharataVilla`. Se hace con `npm run render:alquilar` (o `npm run render:alquilar:sin-placa`) y sale en `out/alquilar-charata-villa-angela.mp4`.
+- `src/AlquilarCharataVilla.tsx`: tiempos, textos y precios, arriba de todo. `src/piezasPueblo.ts`: los pueblos y las viviendas en 3D.
+- Los seis precios salen del texto de Ivan, que confirmó que son de avisos publicados; no están en `avisos.json`.
+- Calles de OpenStreetMap (bajadas de Overture Maps). Las viviendas y su ubicación son ilustrativas.

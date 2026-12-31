@@ -54,3 +54,11 @@ Es el mismo cine, con el tono alegre que pidió Ivan. Sale en "Más de 2.800 avi
 - Texto en tinta y naranja hondo sobre un velo claro. `papeles()` hace avisos de muestra sin precio; `dFicha` usa el aviso real de Coronel Du Graty de `avisos.json`.
 - Voz en `public/voz/avisos-2800.wav`. Cuadros usados: 0:4 4.96:158 5.76:194 6.4:230 7.28:266 7.92:302 8.88:342 9.84:380 11.2:428 13.6:520 14.48:556 15.52:600 16.88:654 19.2:730 21.76:824 23.12:874 24.48:926 26:974 28.2:1054 30.08:1120 30.8:1146 31.92:1196 32.6:1220 33.5:1272 34.56:1310 36.08:1374 37.08:1412 (total 1500).
 - Cada suelo lleva `customProgramCacheKey`: sin esa clave, al renderizar todo seguido los lotes salen lisos, aunque en cuadros sueltos se vean bien.
+
+## Pueblo de noche con calles prendidas (`src/piezasPueblo.ts`)
+Look de "Alquilar en Charata y Villa Ángela" (`AlquilarCharataVilla`), tomado del reel de Rafaela que pasó Ivan: calles que se prenden, línea de puntos que se recorre, carteles verdes de ruta y números que giran, con los colores de la marca.
+- `pueblo('charata' | 'villaangela')` arma el pueblo una sola vez, con calles, avenidas y manzanas de verdad (`public/data/alquilar.json`, hecho con `herramientas/preparar-alquilar.py`). Todas las tomas del pueblo lo comparten; cada una muestra solo lo suyo con `propio`.
+- `enCasa` gira alrededor de una vivienda que se abre (`vivienda`), `corre` sigue la luz por la calle, `conCartel` muestra el nombre del pueblo.
+- `Tablero` (en la composición) es el precio que gira. Durante el giro pasan números al azar: tiene que frenar antes de que termine la voz.
+- La calle San Lorenzo y la terminal de Charata están en su lugar real; el resto de las ubicaciones es ilustrativo y el video lo dice.
+- Voz en `public/voz/alquilar.wav`. Cuadros usados: 0:4 2.95:95 4.2:139 8.9:284 13.85:442 18.1:582 22.3:716 28.65:908 32.2:1024 34.65:1124 35.7:1160 (total 1290).
