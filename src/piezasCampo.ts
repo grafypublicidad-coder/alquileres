@@ -72,7 +72,7 @@ export const tractor = (color: string = C.hondo) => {
 	return g;
 };
 
-const cosechadora = () => {
+export const cosechadora = () => {
 	const g = new THREE.Group();
 	const pintura = mat(C.monte, {roughness: 0.4});
 	poner(g, perfil([[-15, 6], [7, 6], [9, 10], [7, 18], [-11, 18], [-15.5, 14]], 13, 0.6), pintura);
@@ -104,7 +104,7 @@ const cosechadora = () => {
 	return g;
 };
 
-const sembradora = () => {
+export const sembradora = () => {
 	const g = new THREE.Group();
 	caja(g, 13, 1, 1, 7.5, 0, 3.4, C.tinta);
 	caja(g, 3, 30, 1.6, 0, 0, 3.6, C.monte);
@@ -142,7 +142,7 @@ export const vaca = (i = 0) => {
 	return g;
 };
 
-const molino = () => {
+export const molino = () => {
 	const g = new THREE.Group();
 	for (const x of [-1, 1]) for (const y of [-1, 1]) {
 		const p = poner(g, new THREE.CylinderGeometry(0.35, 0.5, 36, 8).rotateX(Math.PI / 2), mat(C.blanco), x * 2.4, y * 2.4, 18);

@@ -35,7 +35,7 @@ const mAlquiler = () => {
 };
 
 // Caja de herramientas abierta, martillo, serrucho y escalera
-const mHerramientas = () => {
+export const mHerramientas = () => {
 	const {g, s} = base(VEREDA);
 	const c = new THREE.Group();
 	caja(c, 50, 24, 17, 0, 0, 0, C.hondo);

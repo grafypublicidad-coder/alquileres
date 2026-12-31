@@ -1,3 +1,4 @@
+import {DURACION_EL_CAMPO, ElCampo} from './ElCampo';
 import {DURACION_MUESTRA, MuestraEstudio} from './MuestraEstudio';
 import {DURACION_SIN_SORPRESAS, SinSorpresas} from './SinSorpresas';
 import {DURACION_TERRENO, TerrenoEnCuotas} from './TerrenoEnCuotas';
@@ -100,6 +101,14 @@ export const RemotionRoot = () => {
 			component={MuestraEstudio}
 			defaultProps={{cine: true}}
 			durationInFrames={DURACION_MUESTRA}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="ElCampo"
+			component={ElCampo}
+			durationInFrames={DURACION_EL_CAMPO}
 			fps={30}
 			width={1080}
 			height={1920}

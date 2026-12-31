@@ -162,7 +162,7 @@ const mReloj = () => {
 };
 
 // Dos personas que se dan la mano.
-const apreton = (a: string, b: string, escala: number) => {
+export const apreton = (a: string, b: string, escala: number) => {
 	const g = new THREE.Group();
 	const uno = persona(a, C.hondo, true);
 	const dos = persona(b, C.monte, true);

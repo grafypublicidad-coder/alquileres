@@ -31,3 +31,9 @@ Lo útil de la habilidad "autonomous-3d-film-studio" que subió Ivan, adaptado a
 ## Lo que no se usa
 - Blender: anda en el contenedor (paquete `bpy`), pero con Cycles una escena simple a 1080x1920 tardó 26 s por cuadro. Un video de 30 s llevaría más de 6 horas. Sirve para una imagen suelta.
 - Voz, música, sincronía de labios y render en la nube: los videos van sin sonido salvo que Ivan suba una voz.
+
+## Campo continuo (`src/Pampa3D.tsx` y `src/piezasPampa.ts`)
+Otro look, usado en "El campo también se vende acá" (`ElCampo`): un solo campo con horizonte y cielo, y la cámara viaja de parada en parada sin cortar.
+- `LUGAR` ubica cada parada; cada `Toma` dice a cuál mira y desde dónde. `desde` marca el cuadro en que arranca la acción de cada una.
+- `Luz` cambia la hora del día. Las letras van en el cielo, detrás del canvas: revisar que ningún objeto alto las tape.
+- Cultivos (`cultivo`) y cortinas de árboles son miles de copias de una sola planta, con viento.

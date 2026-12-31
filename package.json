@@ -23,7 +23,9 @@
     "render:terreno": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=angle --concurrency=1",
     "render:terreno:sin-placa": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=swangle --concurrency=1",
     "render:sorpresas": "remotion render SinSorpresas out/terreno-sin-sorpresas.mp4 --gl=angle --concurrency=1",
-    "render:sorpresas:sin-placa": "remotion render SinSorpresas out/terreno-sin-sorpresas.mp4 --gl=swangle --concurrency=1"
+    "render:sorpresas:sin-placa": "remotion render SinSorpresas out/terreno-sin-sorpresas.mp4 --gl=swangle --concurrency=1",
+    "render:campo": "remotion render ElCampo out/el-campo.mp4 --gl=angle --concurrency=1",
+    "render:campo:sin-placa": "remotion render ElCampo out/el-campo.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
