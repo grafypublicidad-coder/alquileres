@@ -1,3 +1,4 @@
+import {DURACION_TERRENO, TerrenoEnCuotas} from './TerrenoEnCuotas';
 import {DURACION_LOCAL, UnLocal} from './UnLocal';
 import {Composition} from 'remotion';
 import {AlquileresMuestra} from './AlquileresMuestra';
@@ -72,6 +73,14 @@ export const RemotionRoot = () => {
 			id="UnLocal"
 			component={UnLocal}
 			durationInFrames={DURACION_LOCAL}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="TerrenoEnCuotas"
+			component={TerrenoEnCuotas}
+			durationInFrames={DURACION_TERRENO}
 			fps={30}
 			width={1080}
 			height={1920}

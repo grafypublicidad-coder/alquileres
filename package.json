@@ -19,7 +19,9 @@
     "render:2800": "remotion render MasDe2800 out/mas-de-2800-avisos.mp4 --gl=angle --concurrency=1",
     "render:2800:sin-placa": "remotion render MasDe2800 out/mas-de-2800-avisos.mp4 --gl=swangle --concurrency=1",
     "render:local": "remotion render UnLocal out/un-local.mp4 --gl=angle --concurrency=1",
-    "render:local:sin-placa": "remotion render UnLocal out/un-local.mp4 --gl=swangle --concurrency=1"
+    "render:local:sin-placa": "remotion render UnLocal out/un-local.mp4 --gl=swangle --concurrency=1",
+    "render:terreno": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=angle --concurrency=1",
+    "render:terreno:sin-placa": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

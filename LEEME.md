@@ -75,3 +75,9 @@ Composición `UnLocal`. Se hace con `npm run render:local` (o `npm run render:lo
 - Los cuatro alquileres (Hermoso Campo, Las Breñas, Charata y Villa Ángela) salen del texto que mandó Ivan; no están en `avisos.json`.
 - Los locales son ilustrativos y su lugar en el mapa no marca la dirección del aviso. La calle verde de Las Breñas sí es General Vedia.
 - Planos nuevos de Las Breñas y Hermoso Campo: OpenStreetMap bajado de Overture Maps, armados con `herramientas/sumar-pueblo.py`.
+
+## Video "Terreno en cuotas" (31 s)
+Composición `TerrenoEnCuotas`. Se hace con `npm run render:terreno` (o `npm run render:terreno:sin-placa`) y sale en `out/terreno-en-cuotas.mp4`.
+- `src/TerrenoEnCuotas.tsx`: las tomas, con el guion, los precios y las condiciones arriba de todo. `src/piezasLoteos.ts`: los terrenos y loteos en 3D.
+- Los tres precios y las condiciones (Du Graty, Villa Ángela y Las Breñas) salen del texto que mandó Ivan; no están en `avisos.json`. No se muestra ningún total calculado.
+- El lugar de cada maqueta en el mapa es ilustrativo. La ruta verde de Du Graty es la que entra por el sur, según OpenStreetMap (`resalte-du-graty-sur.geojson`).
