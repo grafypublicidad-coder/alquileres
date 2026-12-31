@@ -9,13 +9,14 @@ export const DG: LngLat = [-60.909, -27.682];
 export const CH: LngLat = [-61.1872, -27.2141];
 export const VA: LngLat = [-60.7165, -27.5738];
 export const SP: LngLat = [-60.4408, -26.792];
-const GENERAL: LngLat = [-60.93, -27.37];
+export const SS: LngLat = [-61.1352, -27.8321];
+export const GENERAL: LngLat = [-60.93, -27.37];
 
 export type Camara = {center: LngLat; zoom: number; pitch: number; bearing: number; cy: number};
 
 // Tomas: en cada una la cámara gira y se acerca despacio, sin frenar nunca.
 // f = cuadro central de la toma; gb y gz = giro y acercamiento por cuadro; cy = altura en pantalla del centro.
-type Toma = {f: number; c: LngLat; z: number; p: number; b: number; gb: number; gz: number; cy: number};
+export type Toma = {f: number; c: LngLat; z: number; p: number; b: number; gb: number; gz: number; cy: number};
 const TOMAS: Toma[] = [
 	{f: 20, c: GENERAL, z: 8.66, p: 44, b: -3, gb: 0.16, gz: 0.003, cy: 1090},
 	{f: 90, c: DG, z: 14.75, p: 60, b: 22, gb: 0.3, gz: 0.004, cy: 820},
@@ -34,6 +35,8 @@ export const VUELOS: [number, number, number][] = [
 	[358, 388, 99],
 ];
 
+export type Vuelo = [number, number, number];
+
 const quieta = (t: Toma, frame: number) => ({
 	z: t.z + t.gz * (frame - t.f),
 	b: t.b + t.gb * (frame - t.f),
@@ -48,47 +51,55 @@ const zoomVuelo = (za: number, zb: number, alto: number, t: number) => {
 	return recto - salto * Math.sin(Math.PI * t) ** 2;
 };
 
-// Avance sobre el mapa: más rápido cuanto más alto vuela, así en pantalla la velocidad se siente pareja.
 const PASOS = 80;
-const AVANCES = VUELOS.map(([, , alto], i) => {
-	const acumulado = [0];
-	for (let k = 1; k <= PASOS; k++) {
-		const z = zoomVuelo(TOMAS[i].z, TOMAS[i + 1].z, alto, (k - 0.5) / PASOS);
-		acumulado.push(acumulado[k - 1] + 2 ** -z);
-	}
-	return acumulado.map((v) => v / acumulado[PASOS]);
-});
 
-export const vueloEn = (frame: number) => {
-	const i = VUELOS.findIndex(([a, b]) => frame > a && frame < b);
-	if (i < 0) return null;
-	const [a, b] = VUELOS[i];
-	const t = interpolate(frame, [a, b], [0, 1], {easing: suave});
-	const x = t * PASOS;
-	const k = Math.min(PASOS - 1, Math.floor(x));
-	return {i, t, avance: mezclar(AVANCES[i][k], AVANCES[i][k + 1], x - k), desde: TOMAS[i].c, hasta: TOMAS[i + 1].c};
-};
+// Arma el recorrido de un video a partir de sus tomas y sus vuelos.
+export const crearRecorrido = (TOMAS: Toma[], VUELOS: Vuelo[]) => {
+	// Avance sobre el mapa: más rápido cuanto más alto vuela, así en pantalla la velocidad se siente pareja.
+	const AVANCES = VUELOS.map(([, , alto], i) => {
+		const acumulado = [0];
+		for (let k = 1; k <= PASOS; k++) {
+			const z = zoomVuelo(TOMAS[i].z, TOMAS[i + 1].z, alto, (k - 0.5) / PASOS);
+			acumulado.push(acumulado[k - 1] + 2 ** -z);
+		}
+		return acumulado.map((v) => v / acumulado[PASOS]);
+	});
 
-export const camara = (frame: number): Camara => {
-	const v = vueloEn(frame);
-	if (!v) {
-		const n = VUELOS.filter(([, b]) => frame >= b).length;
-		const t = TOMAS[n];
-		const q = quieta(t, frame);
-		return {center: t.c, zoom: q.z, pitch: t.p, bearing: q.b, cy: t.cy};
-	}
-	const A = TOMAS[v.i];
-	const B = TOMAS[v.i + 1];
-	const qa = quieta(A, frame);
-	const qb = quieta(B, frame);
-	return {
-		center: [mezclar(A.c[0], B.c[0], v.avance), mezclar(A.c[1], B.c[1], v.avance)],
-		zoom: zoomVuelo(qa.z, qb.z, VUELOS[v.i][2], v.t),
-		pitch: mezclar(A.p, B.p, v.t) - (VUELOS[v.i][2] < 50 ? 8 * Math.sin(Math.PI * v.t) ** 2 : 0),
-		bearing: mezclar(qa.b, qb.b, v.t),
-		cy: mezclar(A.cy, B.cy, v.t),
+	const vueloEn = (frame: number) => {
+		const i = VUELOS.findIndex(([a, b]) => frame > a && frame < b);
+		if (i < 0) return null;
+		const [a, b] = VUELOS[i];
+		const t = interpolate(frame, [a, b], [0, 1], {easing: suave});
+		const x = t * PASOS;
+		const k = Math.min(PASOS - 1, Math.floor(x));
+		return {i, t, avance: mezclar(AVANCES[i][k], AVANCES[i][k + 1], x - k), desde: TOMAS[i].c, hasta: TOMAS[i + 1].c};
 	};
+
+	const camara = (frame: number): Camara => {
+		const v = vueloEn(frame);
+		if (!v) {
+			const n = VUELOS.filter(([, b]) => frame >= b).length;
+			const t = TOMAS[n];
+			const q = quieta(t, frame);
+			return {center: t.c, zoom: q.z, pitch: t.p, bearing: q.b, cy: t.cy};
+		}
+		const A = TOMAS[v.i];
+		const B = TOMAS[v.i + 1];
+		const qa = quieta(A, frame);
+		const qb = quieta(B, frame);
+		return {
+			center: [mezclar(A.c[0], B.c[0], v.avance), mezclar(A.c[1], B.c[1], v.avance)],
+			zoom: zoomVuelo(qa.z, qb.z, VUELOS[v.i][2], v.t),
+			pitch: mezclar(A.p, B.p, v.t) - (VUELOS[v.i][2] < 50 ? 8 * Math.sin(Math.PI * v.t) ** 2 : 0),
+			bearing: mezclar(qa.b, qb.b, v.t),
+			cy: mezclar(A.cy, B.cy, v.t),
+		};
+	};
+
+	return {camara, vueloEn};
 };
+
+export const {camara, vueloEn} = crearRecorrido(TOMAS, VUELOS);
 
 // Grosor de la "maqueta" de la provincia, en metros: alta de lejos, cero al acercarse a un pueblo.
 export const ZOOM_PLANO = 10.6;

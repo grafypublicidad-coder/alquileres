@@ -31,3 +31,10 @@ Si la computadora no tiene placa de video y `--gl=angle` da error de WebGL, usar
 - Nombrar varios pueblos y cerrar con "¿Y en tu pueblo, cuánto sale?".
 - "Fuente: avisos publicados" solo al final. Dejar visible "© OpenStreetMap" (lo pide la licencia).
 - No mencionar inteligencia artificial.
+
+## Video "Por qué nace" (15 s)
+Composición `PorQueNace`. Se hace con `npm run render:nace` (o `npm run render:nace:sin-placa`) y sale en `out/por-que-nace-muestra.mp4`.
+- `src/PorQueNace.tsx`: las cinco tomas, con el guion en cuadros arriba de todo. `src/avisos.tsx`: tarjetas, dibujos y categorías.
+- Las tarjetas son de muestra y no llevan datos. El único precio ($250.000) es el del monoambiente de Du Graty de `avisos.json`.
+- Los pines ordenados dentro de cada pueblo son ilustrativos, no marcan avisos reales.
+- `calles-santa-sylvina.geojson` y `manzanas-santa-sylvina.geojson`: calles de OpenStreetMap bajadas de Overture Maps, armadas con `herramientas/sumar-santa-sylvina.py`.

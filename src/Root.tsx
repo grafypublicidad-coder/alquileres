@@ -1,9 +1,11 @@
 import {Composition} from 'remotion';
 import {AlquileresMuestra} from './AlquileresMuestra';
 import {DURACION} from './camara';
+import {DURACION_NACE, PorQueNace} from './PorQueNace';
 
 export const RemotionRoot = () => {
 	return (
+		<>
 		<Composition
 			id="AlquileresMuestra"
 			component={AlquileresMuestra}
@@ -12,5 +14,14 @@ export const RemotionRoot = () => {
 			width={1080}
 			height={1920}
 		/>
+		<Composition
+			id="PorQueNace"
+			component={PorQueNace}
+			durationInFrames={DURACION_NACE}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		</>
 	);
 };

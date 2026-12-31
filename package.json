@@ -5,7 +5,9 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render AlquileresMuestra out/alquileres-muestra.mp4 --gl=angle --concurrency=1",
-    "render:sin-placa": "remotion render AlquileresMuestra out/alquileres-muestra.mp4 --gl=swangle --concurrency=1"
+    "render:sin-placa": "remotion render AlquileresMuestra out/alquileres-muestra.mp4 --gl=swangle --concurrency=1",
+    "render:nace": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=angle --concurrency=1",
+    "render:nace:sin-placa": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

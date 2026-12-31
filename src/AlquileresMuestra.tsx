@@ -31,20 +31,20 @@ const TARJETAS: {escena: number; desde: number; hasta: number}[] = [
 ];
 const CIERRE = 370;
 
-const fijo = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+export const fijo = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 const PLACA = mezcla(C.solClaro, C.arena, 0.55);
-const MESA = mezcla(C.arena, C.ladrillo, 0.14);
-const SOMBRA = mezcla(C.ladrillo, C.tinta, 0.55);
+export const MESA = mezcla(C.arena, C.ladrillo, 0.14);
+export const SOMBRA = mezcla(C.ladrillo, C.tinta, 0.55);
 
-const estilo: maplibregl.StyleSpecification = {
+export const estilo: maplibregl.StyleSpecification = {
 	version: 8,
 	sources: {},
 	layers: [{id: 'fondo', type: 'background', paint: {'background-color': MESA}}],
 	light: {anchor: 'map', position: [1.4, 300, 42], color: C.blanco, intensity: 0.36},
 };
 
-const opcionesMapa = ({cy, ...cam}: Camara) => ({
+export const opcionesMapa = ({cy, ...cam}: Camara) => ({
 	...cam,
 	padding: {top: Math.max(0, 2 * cy - ALTO), bottom: Math.max(0, ALTO - 2 * cy), left: 0, right: 0},
 });
@@ -137,7 +137,7 @@ export const AlquileresMuestra: React.FC = () => {
 	);
 };
 
-const agregarCapas = (
+export const agregarCapas = (
 	m: maplibregl.Map,
 	chaco: GeoJSON.FeatureCollection<GeoJSON.Polygon>,
 	calles: GeoJSON.FeatureCollection,
@@ -285,7 +285,7 @@ const agregarCapas = (
 };
 
 // Aire: neblina hacia el horizonte, desenfoque del fondo y sol cálido desde la izquierda.
-const Atmosfera: React.FC<{cam: Camara}> = ({cam}) => {
+export const Atmosfera: React.FC<{cam: Camara}> = ({cam}) => {
 	const cerca = interpolate(cam.zoom, [10.5, 13.5], [0, 1], fijo);
 	const mascara = 'linear-gradient(180deg, #000 0%, #000 12%, transparent 27%)';
 	return (
@@ -423,15 +423,17 @@ const Pines: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 	);
 };
 
-const Pin: React.FC<{
+export const Pin: React.FC<{
 	i: number;
 	base: {x: number; y: number};
 	sombra: {x: number; y: number};
 	pique: number;
 	escala: number;
 	destacado: boolean;
-}> = ({i, base, sombra, pique, escala, destacado}) => {
-	const [luz, medio, oscuro] = destacado
+	tonos?: [string, string, string];
+	icono?: (color: string) => React.ReactNode;
+}> = ({i, base, sombra, pique, escala, destacado, tonos, icono}) => {
+	const [luz, medio, oscuro] = tonos ? tonos : destacado
 		? [C.sol, C.hondo, C.ladrillo]
 		: [mezcla(C.monte, C.solClaro, 0.5), C.monte, mezcla(C.monte, C.tinta, 0.6)];
 	const sube = pique * escala;
@@ -477,7 +479,7 @@ const Pin: React.FC<{
 				<path d="M14 44 A37 37 0 0 1 44 12" fill="none" stroke={alfa(C.blanco, 0.6)} strokeWidth="5" strokeLinecap="round" />
 				<circle cx="50" cy="49" r="26" fill={oscuro} opacity="0.45" />
 				<circle cx="50.5" cy="50" r="24" fill={`url(#hueco${i})`} />
-				<path d="M50 36 L65 49 H61 V62 H54 V53 H46 V62 H39 V49 H35 Z" fill={medio} />
+				{icono ? icono(medio) : <path d="M50 36 L65 49 H61 V62 H54 V53 H46 V62 H39 V49 H35 Z" fill={medio} />}
 			</svg>
 		</div>
 	);
@@ -502,7 +504,7 @@ const Encabezado: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
-const tituloGrande: React.CSSProperties = {
+export const tituloGrande: React.CSSProperties = {
 	position: 'absolute',
 	top: 262,
 	left: 60,
