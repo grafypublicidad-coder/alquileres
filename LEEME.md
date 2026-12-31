@@ -55,3 +55,10 @@ Composición `TodoEnUnLugar`. Se hace con `npm run render:todo` (o `npm run rend
 Composición `TodoEnUnLugarLargo`. Se hace con `npm run render:todo-largo` (o `npm run render:todo-largo:sin-placa`) y sale en `out/todo-en-un-lugar-largo.mp4`.
 - `src/TodoEnUnLugarLargo.tsx`: las tomas, con el guion en cuadros arriba de todo. Comparte tarjetas y piezas con la versión de 30 s.
 - Los avisos, los pines y el teléfono son ilustrativos: no marcan avisos reales ni llevan precios.
+
+## Video "Publicá por WhatsApp" (30 s)
+
+Composición `PublicaPorWhatsApp`. Se hace con `npm run render:whatsapp` (o `npm run render:whatsapp:sin-placa`) y sale en `out/publica-por-whatsapp.mp4`.
+- `src/PublicaPorWhatsApp.tsx`: las tomas, con el guion en cuadros arriba de todo.
+- `src/piezasVenta.ts`: las piezas 3D nuevas (vendedor, reloj, teléfono, apretón de manos, vendido, moto y galpón).
+- La charla, el aviso y las fichas son ilustrativos: no llevan precios ni marcan avisos reales.

@@ -219,15 +219,15 @@ const PinesFichas: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 const REGIONALES = todos.filter((p) => p.nombre !== 'Sáenz Peña');
 const PRINCIPALES = ['Coronel Du Graty', 'Villa Ángela', 'Santa Sylvina', 'Charata'];
 
-const PinesPueblos: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
+export const PinesPueblos: React.FC<{frame: number; cam: Camara; region?: number}> = ({frame, cam, region = REGION}) => {
 	const lejos = interpolate(cam.zoom, [10.4, 11.4], [1, 0], fijo);
-	if (lejos <= 0 || frame < REGION) return null;
+	if (lejos <= 0 || frame < region) return null;
 	const escala = interpolate(cam.zoom, [9, 14], [0.8, 1.45], fijo);
 	const piso = alturaProvincia(cam.zoom);
 	const lista = REGIONALES.map((p, i) => {
 		const c: LngLat = [p.lng, p.lat];
 		const destacado = PRINCIPALES.includes(p.nombre);
-		const t = frame - REGION - 10 - i * 2;
+		const t = frame - region - 10 - i * 2;
 		return {
 			...p,
 			i,
@@ -448,8 +448,8 @@ const Nombre: React.FC<{frame: number; nombre: string; desde: number; hasta: num
 	);
 };
 
-const Encabezado: React.FC<{frame: number}> = ({frame}) => {
-	const op = interpolate(frame, [CIERRE - 6, CIERRE + 4], [1, 0], fijo);
+export const Encabezado: React.FC<{frame: number; cierre?: number}> = ({frame, cierre = CIERRE}) => {
+	const op = interpolate(frame, [cierre - 6, cierre + 4], [1, 0], fijo);
 	if (op <= 0) return null;
 	return (
 		<div style={{position: 'absolute', top: 104, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: op}}>
@@ -461,18 +461,18 @@ const Encabezado: React.FC<{frame: number}> = ({frame}) => {
 };
 
 // Teléfono y cierre: el número queda en pantalla hasta el final.
-const Final: React.FC<{frame: number}> = ({frame}) => {
+export const Final: React.FC<{frame: number; escribi?: number; cierre?: number}> = ({frame, escribi = ESCRIBI, cierre = CIERRE}) => {
 	const {fps} = useVideoConfig();
-	if (frame < ESCRIBI) return null;
-	const pie = spring({frame: frame - ESCRIBI, fps, config: {damping: 16, mass: 0.7}});
-	const logo = spring({frame: frame - CIERRE, fps, config: {damping: 18, mass: 0.7}});
-	const texto = spring({frame: frame - CIERRE - 5, fps, config: {damping: 16, mass: 0.7}});
+	if (frame < escribi) return null;
+	const pie = spring({frame: frame - escribi, fps, config: {damping: 16, mass: 0.7}});
+	const logo = spring({frame: frame - cierre, fps, config: {damping: 18, mass: 0.7}});
+	const texto = spring({frame: frame - cierre - 5, fps, config: {damping: 16, mass: 0.7}});
 	return (
 		<AbsoluteFill>
-			<Titulo frame={frame} desde={ESCRIBI + 3} hasta={CIERRE + 2} letra={132}>
+			<Titulo frame={frame} desde={escribi + 3} hasta={cierre + 2} letra={132}>
 				Escribinos al
 			</Titulo>
-			{frame >= CIERRE + 3 ? (
+			{frame >= cierre + 3 ? (
 				<div style={{...tituloGrande, fontSize: 92, top: 190, opacity: Math.min(1, texto), translate: `0px ${(1 - texto) * 70}px`}}>
 					Chaco Al Toque.
 					<br />
@@ -500,7 +500,7 @@ const Final: React.FC<{frame: number}> = ({frame}) => {
 				</div>
 				<div style={{display: 'flex', justifyContent: 'center', gap: 30, fontFamily: TITULO, fontWeight: 800, fontSize: 122, lineHeight: 1.1, letterSpacing: -3, color: C.hondo}}>
 					{TELEFONO.split(' ').map((n, i) => {
-						const s = spring({frame: frame - ESCRIBI - 6 - i * 4, fps, config: {damping: 12, mass: 0.6}});
+						const s = spring({frame: frame - escribi - 6 - i * 4, fps, config: {damping: 12, mass: 0.6}});
 						return (
 							<span key={i} style={{display: 'inline-block', opacity: Math.min(1, s * 1.5), translate: `0px ${(1 - s) * 50}px`}}>
 								{n}

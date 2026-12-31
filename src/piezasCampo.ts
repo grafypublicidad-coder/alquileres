@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import {C, mezcla} from './marca';
 import {VIDRIO, VIDRIO_CLARO, arbol, auto, caja, camioneta, cartelVenta, casa, mat, perfil, plataforma, poner} from './piezas';
 
-const PASTO = mezcla(C.monte, C.solClaro, 0.6);
-const TIERRA = mezcla(C.ladrillo, C.arena, 0.38);
+export const PASTO = mezcla(C.monte, C.solClaro, 0.6);
+export const TIERRA = mezcla(C.ladrillo, C.arena, 0.38);
 const TRIGO = mezcla(C.sol, C.naranja, 0.35);
 const MADERA = mezcla(C.ladrillo, C.tinta, 0.12);
 
-const base = (suelo?: string) => {
+export const base = (suelo?: string) => {
 	const g = new THREE.Group();
 	g.add(plataforma(104, 78));
 	const s = new THREE.Group();
@@ -18,7 +18,7 @@ const base = (suelo?: string) => {
 	if (suelo) caja(s, 98, 72, 0.6, 0, 0, 0, suelo);
 	return {g, s};
 };
-const en = (g: THREE.Object3D, o: THREE.Object3D, x: number, y: number, escala = 1, giro = 0) => {
+export const en = (g: THREE.Object3D, o: THREE.Object3D, x: number, y: number, escala = 1, giro = 0) => {
 	o.position.set(x, y, o.position.z);
 	o.scale.multiplyScalar(escala);
 	o.rotation.z = giro;
@@ -38,7 +38,7 @@ const rueda = (g: THREE.Object3D, x: number, y: number, r: number, ancho: number
 	g.add(e);
 	return e;
 };
-const alambrado = (g: THREE.Object3D, puntos: [number, number][], alto = 7) => {
+export const alambrado = (g: THREE.Object3D, puntos: [number, number][], alto = 7) => {
 	for (let k = 0; k < puntos.length - 1; k++) {
 		const [a, b] = [puntos[k], puntos[k + 1]];
 		const largo = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -164,26 +164,36 @@ const molino = () => {
 	return g;
 };
 
-const persona = () => {
+export const persona = (ropa: string = C.naranja, gorra: string = C.monte, cara = false) => {
 	const g = new THREE.Group();
+	if (cara) {
+		for (const l of [-1, 1]) poner(g, new THREE.SphereGeometry(0.3, 12, 10), mat(C.tinta), l * 0.75, -1.8, 15);
+		const boca = poner(g, new THREE.TorusGeometry(0.5, 0.13, 8, 16, Math.PI).rotateX(-Math.PI / 2), mat(C.tinta), 0, -1.76, 14.35);
+		boca.castShadow = false;
+	}
 	const piel = mezcla(C.ladrillo, C.solClaro, 0.5);
 	for (const l of [-1, 1]) {
 		poner(g, new THREE.CapsuleGeometry(0.95, 5, 6, 12).rotateX(Math.PI / 2), mat(mezcla(C.tinta, C.gris, 0.4)), l * 1.1, 0, 3.5);
 		caja(g, 1.8, 2.9, 1.1, l * 1.1, -0.4, 0, C.ladrillo);
 	}
-	poner(g, new THREE.CapsuleGeometry(2.1, 3.6, 8, 16).rotateX(Math.PI / 2), mat(C.naranja), 0, 0, 9.6).scale.set(1.05, 0.8, 1);
-	const br = poner(g, new THREE.CapsuleGeometry(0.72, 4.2, 6, 12).rotateX(Math.PI / 2), mat(C.naranja), -2.7, 0, 9.4);
+	poner(g, new THREE.CapsuleGeometry(2.1, 3.6, 8, 16).rotateX(Math.PI / 2), mat(ropa), 0, 0, 9.6).scale.set(1.05, 0.8, 1);
+	const br = poner(g, new THREE.CapsuleGeometry(0.72, 4.2, 6, 12).rotateX(Math.PI / 2), mat(ropa), -2.7, 0, 9.4);
 	br.rotation.y = 0.22;
 	poner(g, new THREE.SphereGeometry(0.8, 12, 10), mat(piel), -3.3, 0, 6.4);
 	// Brazo que saluda
 	const saluda = new THREE.Group();
 	saluda.position.set(2.2, 0, 11.6);
-	poner(saluda, new THREE.CapsuleGeometry(0.72, 4.4, 6, 12).rotateX(Math.PI / 2), mat(C.naranja), 0, 0, 2.6);
+	poner(saluda, new THREE.CapsuleGeometry(0.72, 4.4, 6, 12).rotateX(Math.PI / 2), mat(ropa), 0, 0, 2.6);
 	poner(saluda, new THREE.SphereGeometry(0.95, 12, 10), mat(piel), 0, 0, 5.9);
 	g.add(saluda);
 	poner(g, new THREE.SphereGeometry(2, 20, 16), mat(piel), 0, 0, 15.2);
-	poner(g, new THREE.SphereGeometry(2.12, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), mat(C.monte), 0, 0, 15.6);
-	poner(g, new THREE.CylinderGeometry(1.7, 1.7, 0.4, 20).rotateX(Math.PI / 2), mat(C.monte), 0, -1.7, 15.7);
+	const tapa = new THREE.Group();
+	tapa.position.z = 15.4;
+	poner(tapa, new THREE.SphereGeometry(2.12, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), mat(gorra), 0, 0, 0.2);
+	poner(tapa, new THREE.CylinderGeometry(1.7, 1.7, 0.4, 20).rotateX(Math.PI / 2), mat(gorra), 0, -1.7, 0.3);
+	if (cara) tapa.rotation.x = -0.42; // la gorra un poco para atrás, para que se vea la cara
+	g.add(tapa);
+	g.userData.brazo = saluda;
 	g.userData.saludar = (t: number) => (saluda.rotation.y = 0.5 + 0.28 * Math.sin(t * 0.32));
 	return g;
 };

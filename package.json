@@ -13,7 +13,9 @@
     "render:todo": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=angle --concurrency=1",
     "render:todo:sin-placa": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=swangle --concurrency=1",
     "render:todo-largo": "remotion render TodoEnUnLugarLargo out/todo-en-un-lugar-largo.mp4 --gl=angle --concurrency=1",
-    "render:todo-largo:sin-placa": "remotion render TodoEnUnLugarLargo out/todo-en-un-lugar-largo.mp4 --gl=swangle --concurrency=1"
+    "render:todo-largo:sin-placa": "remotion render TodoEnUnLugarLargo out/todo-en-un-lugar-largo.mp4 --gl=swangle --concurrency=1",
+    "render:whatsapp": "remotion render PublicaPorWhatsApp out/publica-por-whatsapp.mp4 --gl=angle --concurrency=1",
+    "render:whatsapp:sin-placa": "remotion render PublicaPorWhatsApp out/publica-por-whatsapp.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
