@@ -30,10 +30,18 @@ Lo útil de la habilidad "autonomous-3d-film-studio" que subió Ivan, adaptado a
 
 ## Lo que no se usa
 - Blender: anda en el contenedor (paquete `bpy`), pero con Cycles una escena simple a 1080x1920 tardó 26 s por cuadro. Un video de 30 s llevaría más de 6 horas. Sirve para una imagen suelta.
-- Voz, música, sincronía de labios y render en la nube: los videos van sin sonido salvo que Ivan suba una voz.
+- Música, sincronía de labios y render en la nube. Voz solo si Ivan la pide o la sube.
 
 ## Campo continuo (`src/Pampa3D.tsx` y `src/piezasPampa.ts`)
 Otro look, usado en "El campo también se vende acá" (`ElCampo`): un solo campo con horizonte y cielo, y la cámara viaja de parada en parada sin cortar.
 - `LUGAR` ubica cada parada; cada `Toma` dice a cuál mira y desde dónde. `desde` marca el cuadro en que arranca la acción de cada una.
 - `Luz` cambia la hora del día. Las letras van en el cielo, detrás del canvas: revisar que ningún objeto alto las tape.
 - Cultivos (`cultivo`) y cortinas de árboles son miles de copias de una sola planta, con viento.
+
+## Cine nocturno (`src/Cine3D.tsx` y `src/piezasCine.ts`)
+Look de "Alquilar o arrendar un campo" (`ArrendarCampo`), tomado del reel que pasó Ivan: fondo oscuro, contraluz naranja, dron, mapa de noche y primeros planos.
+- Cada toma es una escena propia con `mover(t, dur)`. Devuelve el `Aire`: sol, bruma, foco, desenfoque, brillo y exposición.
+- `terreno()` dibuja lotes, surcos y caminos por cálculo; `arbolMonte` y `mata` hacen plantas de hojas; `cerco` es el contorno de luz.
+- Texto: etiqueta chica, título grande con una palabra en naranja y renglones que entran con la voz.
+- Voz: `herramientas/acomodar-voz.py` corta la grabación en los silencios y pone cada frase en su cuadro. Los cuadros tienen que coincidir con los de `ArrendarCampo.tsx`. Para otra voz, medir de nuevo.
+- Cuadros usados: 0:6 2.5:101 6:214 8.32:304 11.44:404 15.5:529 17.15:587 18.1:640 19.12:685 20.03:727 21:774 22.56:867 24.48:958 27.76:1074 30.32:1172 31.44:1208 (total 1296).

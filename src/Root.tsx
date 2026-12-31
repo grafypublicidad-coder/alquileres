@@ -1,3 +1,4 @@
+import {ArrendarCampo, DURACION_ARRENDAR} from './ArrendarCampo';
 import {DURACION_EL_CAMPO, ElCampo} from './ElCampo';
 import {DURACION_MUESTRA, MuestraEstudio} from './MuestraEstudio';
 import {DURACION_SIN_SORPRESAS, SinSorpresas} from './SinSorpresas';
@@ -109,6 +110,14 @@ export const RemotionRoot = () => {
 			id="ElCampo"
 			component={ElCampo}
 			durationInFrames={DURACION_EL_CAMPO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="ArrendarCampo"
+			component={ArrendarCampo}
+			durationInFrames={DURACION_ARRENDAR}
 			fps={30}
 			width={1080}
 			height={1920}
