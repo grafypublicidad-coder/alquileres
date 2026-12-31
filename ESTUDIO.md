@@ -62,3 +62,11 @@ Look de "Alquilar en Charata y Villa Ángela" (`AlquilarCharataVilla`), tomado d
 - `Tablero` (en la composición) es el precio que gira. Durante el giro pasan números al azar: tiene que frenar antes de que termine la voz.
 - La calle San Lorenzo y la terminal de Charata están en su lugar real; el resto de las ubicaciones es ilustrativo y el video lo dice.
 - Voz en `public/voz/alquilar.wav`. Cuadros usados: 0:4 2.95:95 4.2:139 8.9:284 13.85:442 18.1:582 22.3:716 28.65:908 32.2:1024 34.65:1124 35.7:1160 (total 1290).
+
+## Algodonal con luz de tarde (`src/piezasAlgodon.ts`)
+Look de "Algodón: lo que fuimos y lo que somos" (`Algodon`): el cine de día con sol bajo (`tarde` y `dorado`) para lo de antes y sol alto (`dia` y `cielo`) para lo de hoy.
+- `algodonal(...)` siembra surcos de plantas: con detalle hasta `corte`, livianas atrás. `capullo(r, fino)` se abre con `abrir(k)`; `pelusa` es el algodón que flota.
+- `cosechero` junta y carga la bolsa; `zorra` es el acoplado; `fotoVieja(i)` dibuja una foto en sepia (con -1, el marco vacío de "Tu foto").
+- En `aPueblos` la cámara va de pueblo en pueblo siguiendo un hilo; los que quedan lejos se guardan para no tapar el título y vuelven todos al final.
+- Voz en `public/voz/algodon.wav`. Cuadros usados: 0:6 3.0:108 4.36:160 5.72:214 8.42:296 9.85:352 12.3:440 15.72:562 16.68:600 17.8:642 18.76:680 19.96:723 21.0:763 22.04:802 23.3:844 25.64:930 27.64:1004 29.3:1070 30.92:1124 33.9:1234 35.05:1274 (total 1395).
+- `herramientas/cuadros.mjs` saca varios cuadros sueltos en una lámina en unos 10 s: sirve para corregir antes del render largo.

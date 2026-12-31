@@ -88,7 +88,7 @@ vec3 suelo(vec2 p){
 };
 
 // ---- Plantas hechas de hojas ----
-const conColor = (geo: THREE.BufferGeometry, f: (i: number) => THREE.Color) => {
+export const conColor = (geo: THREE.BufferGeometry, f: (i: number) => THREE.Color) => {
 	const g = geo.index ? geo.toNonIndexed() : geo;
 	const n = g.attributes.position.count;
 	const c = new Float32Array(n * 3);
@@ -146,7 +146,7 @@ export const arbolMonte = (hojas: number, semilla: number, talla = 1) => {
 	h.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
 	return mergeGeometries([...partes, h]);
 };
-const vegetal = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95, side: THREE.DoubleSide});
+export const vegetal = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95, side: THREE.DoubleSide});
 export const copias = (geo: THREE.BufferGeometry, donde: [number, number, number][], sombra = true) => {
 	const o = new THREE.InstancedMesh(geo, vegetal(), donde.length);
 	const m = new THREE.Matrix4();

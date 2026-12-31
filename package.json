@@ -31,7 +31,9 @@
     "render:2800:cine": "remotion render MasDe2800Cine out/mas-de-2800-avisos-v2.mp4 --gl=angle --concurrency=1",
     "render:2800:cine:sin-placa": "remotion render MasDe2800Cine out/mas-de-2800-avisos-v2.mp4 --gl=swangle --concurrency=1",
     "render:alquilar": "remotion render AlquilarCharataVilla out/alquilar-charata-villa-angela.mp4 --gl=angle --concurrency=1",
-    "render:alquilar:sin-placa": "remotion render AlquilarCharataVilla out/alquilar-charata-villa-angela.mp4 --gl=swangle --concurrency=1"
+    "render:alquilar:sin-placa": "remotion render AlquilarCharataVilla out/alquilar-charata-villa-angela.mp4 --gl=swangle --concurrency=1",
+    "render:algodon": "remotion render Algodon out/algodon.mp4 --gl=angle --concurrency=1",
+    "render:algodon:sin-placa": "remotion render Algodon out/algodon.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

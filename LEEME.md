@@ -95,3 +95,9 @@ Composición `AlquilarCharataVilla`. Se hace con `npm run render:alquilar` (o `n
 - `src/AlquilarCharataVilla.tsx`: tiempos, textos y precios, arriba de todo. `src/piezasPueblo.ts`: los pueblos y las viviendas en 3D.
 - Los seis precios salen del texto de Ivan, que confirmó que son de avisos publicados; no están en `avisos.json`.
 - Calles de OpenStreetMap (bajadas de Overture Maps). Las viviendas y su ubicación son ilustrativas.
+
+## Video "Algodón: lo que fuimos y lo que somos" (46 s)
+Composición `Algodon`. Se hace con `npm run render:algodon` (o `npm run render:algodon:sin-placa`) y sale en `out/algodon.mp4`.
+- `src/Algodon.tsx`: tiempos y textos, arriba de todo. `src/piezasAlgodon.ts`: el algodón, la gente y las 14 escenas.
+- El texto es el de Ivan (número 17), sin fechas ni cifras agregadas. Las fotos viejas son dibujos en sepia hechos por código: no son fotos reales de nadie.
+- La ubicación de Quitilipi y Villa Berthet sale de Wikipedia; las casitas del mapa son ilustrativas.

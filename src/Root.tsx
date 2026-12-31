@@ -1,3 +1,4 @@
+import {Algodon, DURACION_ALGODON} from './Algodon';
 import {AlquilarCharataVilla, DURACION_ALQUILAR} from './AlquilarCharataVilla';
 import {DURACION_2800_CINE, MasDe2800Cine} from './MasDe2800Cine';
 import {ArrendarCampo, DURACION_ARRENDAR} from './ArrendarCampo';
@@ -136,6 +137,14 @@ export const RemotionRoot = () => {
 			id="AlquilarCharataVilla"
 			component={AlquilarCharataVilla}
 			durationInFrames={DURACION_ALQUILAR}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="Algodon"
+			component={Algodon}
+			durationInFrames={DURACION_ALGODON}
 			fps={30}
 			width={1080}
 			height={1920}

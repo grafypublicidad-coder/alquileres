@@ -14,33 +14,33 @@ import {mAlquiler, mHerramientas} from './piezasAvisos';
 import {barra, moto, parada} from './piezasVenta';
 
 // ---- Luz de día ----
-const SOL: V3 = [-0.55, -0.62, 0.72]; // de frente y de costado: caras iluminadas
-const dia = (sombra: number, centro: V3 = [0, 0, 0], sol: V3 = SOL, fuerza = 3.3, relleno = 1.7) => {
+export const SOL: V3 = [-0.55, -0.62, 0.72]; // de frente y de costado: caras iluminadas
+export const dia = (sombra: number, centro: V3 = [0, 0, 0], sol: V3 = SOL, fuerza = 3.3, relleno = 1.7) => {
 	const e = nueva(sol, mezcla(C.solClaro, C.blanco, 0.5), fuerza, relleno, sombra, centro);
 	e.hemi.color.set(mezcla(C.blanco, C.solClaro, 0.25));
 	e.hemi.groundColor.set(mezcla(C.arena, C.sol, 0.35));
 	return e;
 };
-const cielo = (sol: V3, extra: Partial<Aire> = {}): Partial<Aire> => ({
+export const cielo = (sol: V3, extra: Partial<Aire> = {}): Partial<Aire> => ({
 	sol, nivel: 1.35, cenit: mezcla(C.sol, C.blanco, 0.42), horizonte: mezcla(C.solClaro, C.blanco, 0.4), resplandor: mezcla(C.solClaro, C.naranja, 0.25),
 	bruma: 0.00035, techo: 90, brillo: 0.05, vineta: 0.12, abre: 1.4, nubes: 1, exposicion: 0.95, ...extra,
 });
-const PASTO = mezcla(C.monte, C.sol, 0.3);
-const SENDA = mezcla(C.arena, C.naranja, 0.3);
+export const PASTO = mezcla(C.monte, C.sol, 0.3);
+export const SENDA = mezcla(C.arena, C.naranja, 0.3);
 const TONOS = [mezcla(C.monte, C.sol, 0.25), mezcla(C.sol, C.solClaro, 0.3), mezcla(C.naranja, C.arena, 0.35), mezcla(C.monte, C.sol, 0.6), mezcla(C.solClaro, C.arena, 0.3)];
 // Cada suelo lleva su propia clave: sin ella, three reusa el primer programa compilado y los lotes salen lisos.
-const conClave = (o: ReturnType<typeof terreno>, clave: string) => {
+export const conClave = (o: ReturnType<typeof terreno>, clave: string) => {
 	(o.material as THREE.Material).customProgramCacheKey = () => clave;
 	return o;
 };
-const pasto = (color: string = PASTO) => conClave(terreno({lotes: false, color}), 'dia-pasto');
-const campo = () => conClave(terreno({ocioso: false, tonos: TONOS}), 'dia-campo');
-const claras = <T extends THREE.InstancedMesh>(o: T, k = 1.9) => {
+export const pasto = (color: string = PASTO) => conClave(terreno({lotes: false, color}), 'dia-pasto');
+export const campo = () => conClave(terreno({ocioso: false, tonos: TONOS}), 'dia-campo');
+export const claras = <T extends THREE.InstancedMesh>(o: T, k = 1.9) => {
 	(o.material as THREE.MeshStandardMaterial).color.setScalar(k);
 	return o;
 };
-const FLORES = [C.sol, C.blanco, C.naranja, mezcla(C.monte, C.sol, 0.45), mezcla(C.monte, C.sol, 0.45), mezcla(C.monte, C.sol, 0.3)];
-const regar = (n: number, s: number, f: (a: number, b: number) => [number, number] | null, e = 1): [number, number, number][] => Array.from({length: n}, (_, i) => {
+export const FLORES = [C.sol, C.blanco, C.naranja, mezcla(C.monte, C.sol, 0.45), mezcla(C.monte, C.sol, 0.45), mezcla(C.monte, C.sol, 0.3)];
+export const regar = (n: number, s: number, f: (a: number, b: number) => [number, number] | null, e = 1): [number, number, number][] => Array.from({length: n}, (_, i) => {
 	const p = f(az(i, s), az(i, s + 1));
 	return p && ([...p, e * (0.6 + 0.6 * az(i, s + 2))] as [number, number, number]);
 }).filter((x) => !!x);
@@ -53,17 +53,17 @@ const foto = async (cat: Rubro, v: number) => {
 	await im.decode();
 	return im;
 };
-const redondo = (x: CanvasRenderingContext2D, a: number, b: number, w: number, h: number, r: number) => {
+export const redondo = (x: CanvasRenderingContext2D, a: number, b: number, w: number, h: number, r: number) => {
 	x.beginPath();
 	x.roundRect(a, b, w, h, r);
 };
-const lienzo = (w: number, h: number) => {
+export const lienzo = (w: number, h: number) => {
 	const c = document.createElement('canvas');
 	c.width = w;
 	c.height = h;
 	return [c, c.getContext('2d')!] as const;
 };
-const textura = (c: HTMLCanvasElement) => {
+export const textura = (c: HTMLCanvasElement) => {
 	const t = new THREE.CanvasTexture(c);
 	t.colorSpace = THREE.SRGBColorSpace;
 	t.anisotropy = 8;
@@ -97,7 +97,7 @@ const papeles = async () => (await lasFotos()).map((im, i) => {
 	return new THREE.MeshStandardMaterial({map, roughness: 0.8, side: THREE.DoubleSide, transparent: true, alphaTest: 0.5, emissive: C.blanco, emissiveMap: map, emissiveIntensity: 0.12});
 });
 // Papel apenas curvado, parado, mira hacia -y. w = ancho.
-const hojaGeo = (w: number, curva = 0.1) => {
+export const hojaGeo = (w: number, curva = 0.1) => {
 	const g = new THREE.PlaneGeometry(w, w * 1.22, 8, 8);
 	const p = g.attributes.position;
 	for (let i = 0; i < p.count; i++) p.setZ(i, curva * w * ((p.getX(i) / w) ** 2 * 4 + (p.getY(i) / w) ** 3 * 0.8));
@@ -114,7 +114,7 @@ const hojas = (g: THREE.Object3D, ms: THREE.Material[], n: number, w: number, cu
 	});
 };
 // Cartelito de pueblo: letras oscuras sobre blanco, siempre de frente.
-const rotuloDia = (texto: string, alto: number) => {
+export const rotuloDia = (texto: string, alto: number) => {
 	const [c, x] = lienzo(1024, 150);
 	x.font = '800 92px Manrope';
 	const w = x.measureText(texto).width + 90;
@@ -133,7 +133,7 @@ const rotuloDia = (texto: string, alto: number) => {
 };
 
 // ---- Mapa del Chaco al sol ----
-const mapaDia = async (sombra: number, centro: V3) => {
+export const mapaDia = async (sombra: number, centro: V3) => {
 	const contorno: [number, number][] = await (await fetch(staticFile('data/chaco-contorno.json'))).json();
 	const e = dia(sombra, centro, [-0.7, 0.25, 0.75], 3, 1.6);
 	const piso = pasto(mezcla(C.solClaro, C.arena, 0.55));
@@ -188,7 +188,7 @@ export const dChaco = async (): Promise<Escena> => {
 };
 
 // ---- Lo que se publica: un plano por cosa ----
-const arboleda = (escena: THREE.Scene, d: [number, number, number][], talla = 1.2, hojasN = 1500, s = 5) => escena.add(claras(copias(arbolMonte(hojasN, s, talla), d)));
+export const arboleda = (escena: THREE.Scene, d: [number, number, number][], talla = 1.2, hojasN = 1500, s = 5) => escena.add(claras(copias(arbolMonte(hojasN, s, talla), d)));
 
 export const dCasa = (): Escena => {
 	const {escena, lente, dir} = dia(170, [0, 20, 0]);
@@ -294,7 +294,7 @@ export const dAlquiler = (): Escena => {
 	}};
 };
 
-const mesaGeo = (g: THREE.Object3D, w: number, d: number, z: number) => {
+export const mesaGeo = (g: THREE.Object3D, w: number, d: number, z: number) => {
 	const n = 6;
 	for (let i = 0; i < n; i++) poner(g, new THREE.BoxGeometry(w, d / n - 0.7, 3), mat(mezcla(C.ladrillo, C.solClaro, 0.42 + 0.12 * az(i, 9)), {roughness: 0.55}), 0, -d / 2 + (d / n) * (i + 0.5), z - 1.5);
 };
@@ -629,7 +629,7 @@ export const dRecorrido = async (): Promise<Escena> => {
 };
 
 // El símbolo del logo, en volumen y a pleno sol
-const simbolo = () => {
+export const simbolo = () => {
 	const g = new THREE.Group();
 	for (const [n, r, e, col] of [[10, 47, 5.8, C.sol], [6, 30, 7.4, C.naranja]] as const) for (let i = 0; i < n; i++) {
 		const a = (i / n) * Math.PI * 2 + (n === 6 ? 0 : Math.PI / 2);
