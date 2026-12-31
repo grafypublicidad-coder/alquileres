@@ -23,10 +23,12 @@ export type Aire = {
 	vineta: number; // oscuro en los bordes
 	abre: number; // exposición con que arranca la toma: menos de 1 abre desde oscuro, más de 1 desde un golpe de luz
 	nubes: number; // 0 = nubes a contraluz, 1 = nubes blancas de día
+	ao: number; // sombra suave en rincones y al pie de las cosas, 0 = no se calcula
+	aoR: number; // hasta qué distancia llega, en unidades de la escena
 };
 export const AIRE: Aire = {
 	sol: [0.2, 1, 0.12], disco: 0, cenit: C.tinta, horizonte: mezcla(C.tinta, C.ladrillo, 0.5), resplandor: C.naranja, nivel: 0.25,
-	bruma: 0.0012, techo: 40, estrellas: 0, foco: 200, apertura: 0, brillo: 0.7, exposicion: 1, vineta: 0.95, abre: 0.25, nubes: 0,
+	bruma: 0.0012, techo: 40, estrellas: 0, foco: 200, apertura: 0, brillo: 0.7, exposicion: 1, vineta: 0.95, abre: 0.25, nubes: 0, ao: 0, aoR: 8,
 };
 export type Escena = {escena: THREE.Scene; lente: THREE.PerspectiveCamera; mover: (t: number, dur: number) => Partial<Aire>};
 export type TomaCine = {f: number; id: string; crear: () => Escena | Promise<Escena>; t0?: number}; // t0: cuadro propio con que arranca, si sigue una escena anterior
@@ -55,8 +57,27 @@ const revelador = (r: THREE.WebGLRenderer) => {
 	crudo.depthTexture = new THREE.DepthTexture(ANCHO, ALTO, THREE.FloatType);
 	const conAire = rt();
 	const b = [4, 12].map((e) => [rt(e), rt(e)]);
+	const rincon = rt(2);
+	const rincones = pase(`
+uniform sampler2D tD; uniform mat4 inv; uniform vec3 ojo; uniform float radio, foc;
+vec3 punto(vec2 u){ vec4 p = inv * vec4(u * 2.0 - 1.0, texture2D(tD, u).x * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+void main(){
+	if (texture2D(tD, vUv).x >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+	vec2 px = 1.0 / vec2(${ANCHO}.0, ${ALTO}.0);
+	vec3 w = punto(vUv), l = punto(vUv - vec2(px.x, 0.0)), r = punto(vUv + vec2(px.x, 0.0)), a = punto(vUv - vec2(0.0, px.y)), b = punto(vUv + vec2(0.0, px.y));
+	vec3 dx = length(r - w) < length(w - l) ? r - w : w - l, dy = length(b - w) < length(w - a) ? b - w : w - a;
+	vec3 n = normalize(cross(dx, dy)); float L = length(w - ojo);
+	float rp = clamp(radio * foc / L, 3.0, 190.0), o = 0.0;
+	float g = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2832;
+	for (int i = 0; i < 18; i++) {
+		float k = (float(i) + 0.5) / 18.0; float an = g + float(i) * 2.39996;
+		vec3 v = punto(clamp(vUv + vec2(cos(an), sin(an)) * k * rp * px, 0.001, 0.999)) - w; float d = length(v);
+		o += max(0.0, dot(v, n) / (d + 0.0001) - 0.06) * smoothstep(radio * 1.6, radio * 0.3, d);
+	}
+	gl_FragColor = vec4(vec3(clamp(1.0 - o / 18.0 * 2.2, 0.0, 1.0)), 1.0);
+}`, {tD: crudo.depthTexture, inv: new THREE.Matrix4(), ojo: new THREE.Vector3(), radio: 8, foc: 1});
 	const aire = pase(`
-uniform sampler2D tC, tD; uniform mat4 inv; uniform vec3 ojo, sol, cenit, horizonte, resplandor; uniform float nivel, bruma, techo, disco, estrellas, nubes, t;
+uniform sampler2D tA; uniform float ao; uniform sampler2D tC, tD; uniform mat4 inv; uniform vec3 ojo, sol, cenit, horizonte, resplandor; uniform float nivel, bruma, techo, disco, estrellas, nubes, t;
 vec3 cielo(vec3 rd){
 	float h = max(rd.z, 0.0), s = max(dot(rd, sol), 0.0);
 	vec3 c = mix(horizonte, cenit, pow(clamp(h * 1.7, 0.0, 1.0), 0.55)) * nivel;
@@ -73,6 +94,10 @@ void main(){
 	float d = texture2D(tD, vUv).x; vec4 s = texture2D(tC, vUv);
 	vec4 p = inv * vec4(vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); vec3 w = p.xyz / p.w; vec3 v = w - ojo; float L = length(v); vec3 rd = v / L;
 	if (d >= 0.99999) { gl_FragColor = vec4(cielo(rd) + s.rgb, 6000.0); return; }
+	if (ao > 0.0) {
+		float o = 0.0; for (int i = 0; i < 16; i++) o += texture2D(tA, vUv + (vec2(float(i % 4), float(i / 4)) - 1.5) * 2.0 / vec2(${ANCHO}.0, ${ALTO}.0)).r;
+		o = mix(1.0, o / 16.0, ao); s.rgb *= mix(vec3(1.0), vec3(0.80, 0.66, 0.52), 1.0 - o) * o;
+	}
 	float k = rd.z / techo; float base = exp(-max(ojo.z, 0.0) / techo);
 	float od = abs(k * L) < 0.001 ? L * base : base * (1.0 - exp(-clamp(k * L, -20.0, 20.0))) / k;
 	float n = 0.0; for (int i = 1; i < 5; i++) { vec3 q = ojo + v * (0.25 * float(i)); n += fbm(q.xy / techo * 0.35 + vec2(t * 0.006, t * 0.002)) * 0.25; }
@@ -80,7 +105,7 @@ void main(){
 	float sc = max(dot(rd, sol), 0.0);
 	vec3 col = (horizonte * 0.75 + resplandor * (0.12 + 1.5 * pow(sc, 5.0))) * nivel;
 	gl_FragColor = vec4(s.rgb * T + col * (1.0 - T), L);
-}`, {tC: crudo.texture, tD: crudo.depthTexture, inv: new THREE.Matrix4(), ojo: new THREE.Vector3(), sol: new THREE.Vector3(), cenit: new THREE.Color(), horizonte: new THREE.Color(), resplandor: new THREE.Color(), nivel: 1, bruma: 0, techo: 1, disco: 0, estrellas: 0, nubes: 0, t: 0});
+}`, {tC: crudo.texture, tD: crudo.depthTexture, tA: rincon.texture, ao: 0, inv: new THREE.Matrix4(), ojo: new THREE.Vector3(), sol: new THREE.Vector3(), cenit: new THREE.Color(), horizonte: new THREE.Color(), resplandor: new THREE.Color(), nivel: 1, bruma: 0, techo: 1, disco: 0, estrellas: 0, nubes: 0, t: 0});
 	const corte = pase(`uniform sampler2D tC; void main(){ vec3 c = vec3(0.0); for(int i=0;i<4;i++){ vec2 o = (vec2(float(i%2), float(i/2)) - 0.5) * 2.0 / vec2(${ANCHO}.0, ${ALTO}.0); c += min(texture2D(tC, vUv + o).rgb, vec3(14.0)); } c *= 0.25; float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(0.55, 1.5, l), 1.0); }`, {tC: conAire.texture});
 	const borroso = pase(`uniform sampler2D tC; uniform vec2 paso; void main(){ vec3 c = vec3(0.0); float s = 0.0; for(int i=-8;i<=8;i++){ float g = exp(-float(i*i) / 26.0); c += texture2D(tC, vUv + paso * float(i)).rgb * g; s += g; } gl_FragColor = vec4(c / s, 1.0); }`, {tC: null, paso: new THREE.Vector2()});
 	const fin = pase(`
@@ -125,6 +150,15 @@ void main(){
 		for (const k of ['cenit', 'horizonte', 'resplandor'] as const) u[k].value.set(a[k]);
 		for (const k of ['nivel', 'bruma', 'techo', 'disco', 'estrellas', 'nubes'] as const) u[k].value = a[k];
 		u.t.value = t;
+		u.ao.value = a.ao;
+		if (a.ao > 0) {
+			const v = rincones.uniforms;
+			v.inv.value.copy(u.inv.value);
+			v.ojo.value.copy(e.lente.position);
+			v.radio.value = a.aoR;
+			v.foc.value = ALTO / 2 / Math.tan((e.lente.fov * Math.PI) / 360);
+			dibujar(rincones, rincon);
+		}
 		dibujar(aire, conAire);
 		dibujar(corte, b[0][0]);
 		b.forEach(([x, y], i) => {

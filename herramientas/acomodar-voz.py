@@ -1,5 +1,6 @@
 """Corta una voz por frases (en los silencios) y pone cada una en el cuadro que le toca (30 fps).
 Uso: python3 herramientas/acomodar-voz.py entrada.mp3 salida.wav cuadros_totales corte:cuadro corte:cuadro ...
+O con tramos exactos: inicio-fin:cuadro inicio-fin:cuadro ...
 corte = segundo aproximado en que empieza la frase en la entrada; cuadro = dónde tiene que empezar en el video."""
 import array, math, subprocess, sys
 ent, sal, total, *pares = sys.argv[1:]
@@ -7,6 +8,10 @@ R = 48000
 d = array.array('h', subprocess.run(['ffmpeg', '-v', 'error', '-i', ent, '-ac', '1', '-ar', str(R), '-f', 's16le', '-'], capture_output=True, check=True).stdout)
 V = R // 100
 db = [20 * math.log10(1 + math.sqrt(sum(x * x for x in d[i:i + V]) / V)) for i in range(0, len(d) - V, V)]
+if '-' in pares[0]:  # tramos ya medidos (ffmpeg silencedetect): se usan tal cual, con 40 ms de aire
+    marcas = [(float(p.split('-')[0]), float(p.split('-')[1].split(':')[0]), int(p.split(':')[1])) for p in pares]
+else: marcas = None
+if marcas: pares = [f'{a}:{f}' for a, _, f in marcas]
 cortes, cuadros = zip(*((float(a), int(b)) for a, b in (p.split(':') for p in pares)))
 def silencio(c):
     if c == 0: return 0
@@ -21,6 +26,7 @@ for n, f in enumerate(cuadros):
     while a < b and db[a] < 38: a += 1
     while b > a and db[b - 1] < 34: b -= 1
     a, b = max(0, a - 4) * V, min(len(db), b + 8) * V
+    if marcas: a, b = max(0, int((marcas[n][0] - .04) * R)), int((marcas[n][1] + .07) * R)
     s, m = int(f / 30 * R), R * 15 // 1000
     assert s >= fin_ant, f'la frase {n + 1} pisa a la anterior'
     for i in range(b - a):

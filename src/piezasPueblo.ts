@@ -47,7 +47,7 @@ const cercaDe = (p: [number, number][], x: number, y: number) => {
 	return [mejor, arco] as const;
 };
 // Cintas planas. uv.x = metros recorridos, uv.y = de borde a borde.
-const cintas = (ls: number[][], ancho: number, z: number) => {
+export const cintas = (ls: number[][], ancho: number, z: number) => {
 	const pos: number[] = [], uv: number[] = [];
 	for (const l of ls) {
 		let va = 0;
@@ -343,8 +343,8 @@ const cartelRuta = (texto: string, w: number, h: number, alto: number, chico = '
 };
 
 // ---- Viviendas que se abren: el techo sube, el frente baja y se ve adentro ----
-const MADERA = mezcla(C.ladrillo, C.solClaro, 0.45);
-const cama = (color: string, ancho = 13) => {
+export const MADERA = mezcla(C.ladrillo, C.solClaro, 0.45);
+export const cama = (color: string, ancho = 13) => {
 	const g = new THREE.Group();
 	caja(g, ancho, 22, 3.4, 0, 0, 0, MADERA);
 	caja(g, ancho - 0.8, 21, 2.6, 0, -0.2, 3.4, C.blanco);
@@ -353,7 +353,7 @@ const cama = (color: string, ancho = 13) => {
 	for (const x of ancho > 14 ? [-4.2, 4.2] : [0]) caja(g, 6.4, 4, 1.8, x, 7.8, 6, C.arena);
 	return g;
 };
-const mesa = (sillas: number) => {
+export const mesa = (sillas: number) => {
 	const g = new THREE.Group();
 	poner(g, new THREE.CylinderGeometry(5, 5, 0.9, 28).rotateX(Math.PI / 2), mat(MADERA), 0, 0, 7.4);
 	barra(g, [0, 0, 0], [0, 0, 7], 0.8, C.tinta);
@@ -367,7 +367,7 @@ const mesa = (sillas: number) => {
 	}
 	return g;
 };
-const cocina = (w = 20) => {
+export const cocina = (w = 20) => {
 	const g = new THREE.Group();
 	caja(g, w, 6, 8, 0, 0, 0, C.blanco);
 	caja(g, w + 0.4, 6.6, 0.9, 0, 0, 8, C.ladrillo);
@@ -377,7 +377,7 @@ const cocina = (w = 20) => {
 	caja(g, w, 3.4, 4.4, 0, 1.6, 14, mezcla(C.monte, C.blanco, 0.35));
 	return g;
 };
-const sillon = (color: string) => {
+export const sillon = (color: string) => {
 	const g = new THREE.Group();
 	caja(g, 18, 8, 4.6, 0, 0, 0, color);
 	caja(g, 18, 2.6, 9.4, 0, 3.6, 0, color);
@@ -385,7 +385,7 @@ const sillon = (color: string) => {
 	caja(g, 5, 1.4, 4.4, -4.5, 1.6, 4.6, C.solClaro);
 	return g;
 };
-const lampara = () => {
+export const lampara = () => {
 	const g = new THREE.Group();
 	barra(g, [0, 0, 0], [0, 0, 13], 0.35, C.tinta);
 	poner(g, new THREE.CylinderGeometry(1.4, 2.8, 3.6, 20, 1, true).rotateX(Math.PI / 2), luzPura(C.solClaro, 1.7, {side: THREE.DoubleSide}), 0, 0, 14.4);

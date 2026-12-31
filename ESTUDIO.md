@@ -70,3 +70,13 @@ Look de "Algodón: lo que fuimos y lo que somos" (`Algodon`): el cine de día co
 - En `aPueblos` la cámara va de pueblo en pueblo siguiendo un hilo; los que quedan lejos se guardan para no tapar el título y vuelven todos al final.
 - Voz en `public/voz/algodon.wav`. Cuadros usados: 0:6 3.0:108 4.36:160 5.72:214 8.42:296 9.85:352 12.3:440 15.72:562 16.68:600 17.8:642 18.76:680 19.96:723 21.0:763 22.04:802 23.3:844 25.64:930 27.64:1004 29.3:1070 30.92:1124 33.9:1234 35.05:1274 (total 1395).
 - `herramientas/cuadros.mjs` saca varios cuadros sueltos en una lámina en unos 10 s: sirve para corregir antes del render largo.
+
+## Maqueta de arquitectura (`src/piezasMaqueta.ts`)
+Look de "Alquilar cerca de la UNCAUS" (`AlquilarUncaus`), hecho cuando Ivan pidió "más profesional": ciudad blanca con luz de mañana y solo lo importante en naranja.
+- `laCiudad()` arma Sáenz Peña con las plantas de edificios y las calles verdaderas (`public/data/uncaus.json`, hecho con `herramientas/preparar-uncaus.py`). Sirve para cualquier pueblo: cambiar el centro y el giro. La UNCAUS y el Ensanche Sur están en su lugar; alturas, departamentos y recorridos son ilustrativos y el video lo dice.
+- `obra(...)` hace un edificio con balcones; con `abre` una unidad amueblada sale como un cajón (`userData.abrir`). `ficha` gira alrededor, `recorrido` pinta las cuadras numeradas, `llamada` es el mástil con rótulo.
+- `Aire` suma `ao` y `aoR` (sombra suave en los rincones). Vale 0 de fábrica: los videos anteriores salen iguales.
+- `enfocar(x, y, radio)` ajusta la sombra a cada toma: radio chico de cerca, si no la gente parece flotar.
+- `torres`: un piso cada $50.000 desde cero, así las alturas son proporcionales a los precios.
+- Atribución obligatoria: "© OpenStreetMap, Overture Maps".
+- Voz en `public/voz/uncaus.wav`, hecha con tramos exactos (`inicio-fin:cuadro`, medidos con silencedetect): 0-1.353:6 1.723-3.567:62 4.094-6.577:136 6.875-8.366:226 8.584-10.21:283 10.679-12.117:352 12.305-13.348:404 13.719-15.019:450 15.466-16.598:512 16.788-18.646:556 19.174-21.535:640 21.856-23.268:718 23.812-24.188:786 24.429-26.182:806 26.62-27.766:878 28.078-30.743:924 31.263-32.007:1026 32.339-33.93:1062 (total 1180).

@@ -33,7 +33,9 @@
     "render:alquilar": "remotion render AlquilarCharataVilla out/alquilar-charata-villa-angela.mp4 --gl=angle --concurrency=1",
     "render:alquilar:sin-placa": "remotion render AlquilarCharataVilla out/alquilar-charata-villa-angela.mp4 --gl=swangle --concurrency=1",
     "render:algodon": "remotion render Algodon out/algodon.mp4 --gl=angle --concurrency=1",
-    "render:algodon:sin-placa": "remotion render Algodon out/algodon.mp4 --gl=swangle --concurrency=1"
+    "render:algodon:sin-placa": "remotion render Algodon out/algodon.mp4 --gl=swangle --concurrency=1",
+    "render:uncaus": "remotion render AlquilarUncaus out/alquilar-uncaus.mp4 --gl=angle --concurrency=1",
+    "render:uncaus:sin-placa": "remotion render AlquilarUncaus out/alquilar-uncaus.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
