@@ -1,3 +1,4 @@
+import {DURACION_SIN_SORPRESAS, SinSorpresas} from './SinSorpresas';
 import {DURACION_TERRENO, TerrenoEnCuotas} from './TerrenoEnCuotas';
 import {DURACION_LOCAL, UnLocal} from './UnLocal';
 import {Composition} from 'remotion';
@@ -81,6 +82,14 @@ export const RemotionRoot = () => {
 			id="TerrenoEnCuotas"
 			component={TerrenoEnCuotas}
 			durationInFrames={DURACION_TERRENO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="SinSorpresas"
+			component={SinSorpresas}
+			durationInFrames={DURACION_SIN_SORPRESAS}
 			fps={30}
 			width={1080}
 			height={1920}

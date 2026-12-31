@@ -81,3 +81,9 @@ Composición `TerrenoEnCuotas`. Se hace con `npm run render:terreno` (o `npm run
 - `src/TerrenoEnCuotas.tsx`: las tomas, con el guion, los precios y las condiciones arriba de todo. `src/piezasLoteos.ts`: los terrenos y loteos en 3D.
 - Los tres precios y las condiciones (Du Graty, Villa Ángela y Las Breñas) salen del texto que mandó Ivan; no están en `avisos.json`. No se muestra ningún total calculado.
 - El lugar de cada maqueta en el mapa es ilustrativo. La ruta verde de Du Graty es la que entra por el sur, según OpenStreetMap (`resalte-du-graty-sur.geojson`).
+
+## Video "Comprar un terreno sin sorpresas" (42 s)
+Composición `SinSorpresas`. Se hace con `npm run render:sorpresas` (o `npm run render:sorpresas:sin-placa`) y sale en `out/terreno-sin-sorpresas.mp4`.
+- Otra visual, a pedido de Ivan: sin mapa, fondos plenos con los colores de la marca, cámara que va de un objeto a otro y letras que entran palabra por palabra.
+- `src/SinSorpresas.tsx`: el guion en cuadros, las tomas de cámara, los fondos y las frases, todo arriba. `src/Estudio3D.tsx`: el estudio 3D, sirve para otros videos. `src/piezasRevisar.ts`: los objetos.
+- El texto es el de Ivan. No lleva precios ni avisos. No usa datos de OpenStreetMap: el contorno del cierre es de Natural Earth.
