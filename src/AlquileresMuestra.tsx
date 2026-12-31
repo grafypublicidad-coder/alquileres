@@ -175,8 +175,17 @@ export const agregarCapas = (
 		source: 'chaco',
 		maxzoom: ZOOM_PLANO,
 		layout: {'line-join': 'round'},
-		paint: {'line-color': SOMBRA, 'line-width': 60, 'line-blur': 60, 'line-opacity': 0.35, 'line-translate': [14, 22]},
+		paint: {'line-color': SOMBRA, 'line-width': 60, 'line-blur': 60, 'line-opacity': conZoom(8.2, 0, 8.5, 0.35), 'line-translate': [14, 22]},
 	});
+	// Con toda la provincia a la vista la línea gruesa hace puntas en la costa: ahí la sombra son varias capas corridas.
+	for (let i = 1; i <= 7; i++)
+		m.addLayer({
+			id: `provincia-sombra-${i}`,
+			type: 'fill',
+			source: 'chaco',
+			maxzoom: 8.5,
+			paint: {'fill-color': SOMBRA, 'fill-antialias': false, 'fill-opacity': conZoom(8.2, 0.065, 8.5, 0), 'fill-translate': [i * 5, 8 + i * 6]},
+		});
 	m.addLayer({
 		id: 'provincia',
 		type: 'fill-extrusion',

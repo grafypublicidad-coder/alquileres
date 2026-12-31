@@ -103,8 +103,9 @@ export const {camara, vueloEn} = crearRecorrido(TOMAS, VUELOS);
 
 // Grosor de la "maqueta" de la provincia, en metros: alta de lejos, cero al acercarse a un pueblo.
 export const ZOOM_PLANO = 10.6;
+// Con toda la provincia a la vista (zoom menor a 8,5) engorda para que en pantalla se siga viendo el espesor.
 export const alturaProvincia = (zoom: number) =>
-	interpolate(zoom, [9.2, ZOOM_PLANO], [6500, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	interpolate(zoom, [9.2, ZOOM_PLANO], [6500, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (zoom < 8.5 ? 2 ** (8.5 - zoom) : 1);
 
 const mercY = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2;
 

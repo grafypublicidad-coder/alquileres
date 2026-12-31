@@ -62,3 +62,9 @@ Composición `PublicaPorWhatsApp`. Se hace con `npm run render:whatsapp` (o `npm
 - `src/PublicaPorWhatsApp.tsx`: las tomas, con el guion en cuadros arriba de todo.
 - `src/piezasVenta.ts`: las piezas 3D nuevas (vendedor, reloj, teléfono, apretón de manos, vendido, moto y galpón).
 - La charla, el aviso y las fichas son ilustrativos: no llevan precios ni marcan avisos reales.
+
+## Video "Más de 2.800 avisos" (45 s)
+Composición `MasDe2800`. Se hace con `npm run render:2800` (o `npm run render:2800:sin-placa`) y sale en `out/mas-de-2800-avisos.mp4`.
+- `src/MasDe2800.tsx`: las tomas, con el guion en cuadros arriba de todo. `src/piezasAvisos.ts`: departamentos, herramientas y "la tarde mirando el celu".
+- El número "más de 2.800" es del texto de Ivan; el repositorio no tiene la fuente.
+- La ficha con precio es el monoambiente real de Du Graty de `avisos.json`. Los pines y las demás tarjetas son ilustrativos.

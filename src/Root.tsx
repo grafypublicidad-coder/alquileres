@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {AlquileresMuestra} from './AlquileresMuestra';
 import {DURACION} from './camara';
+import {DURACION_2800, MasDe2800} from './MasDe2800';
 import {DURACION_NEGOCIOS, ParaNegocios} from './ParaNegocios';
 import {DURACION_NACE, PorQueNace} from './PorQueNace';
 import {DURACION_WHATSAPP, PublicaPorWhatsApp} from './PublicaPorWhatsApp';
@@ -54,6 +55,14 @@ export const RemotionRoot = () => {
 			id="PublicaPorWhatsApp"
 			component={PublicaPorWhatsApp}
 			durationInFrames={DURACION_WHATSAPP}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="MasDe2800"
+			component={MasDe2800}
+			durationInFrames={DURACION_2800}
 			fps={30}
 			width={1080}
 			height={1920}

@@ -4,11 +4,11 @@ import {C, mezcla} from './marca';
 import {VIDRIO_CLARO, arbol, caja, cartel, cartelVenta, mat, perfil, poner} from './piezas';
 import {MAQUETAS, PASTO, TIERRA, alambrado, base, en, persona, tractor} from './piezasCampo';
 
-const VEREDA = mezcla(C.arena, C.ladrillo, 0.18);
+export const VEREDA = mezcla(C.arena, C.ladrillo, 0.18);
 const METAL = mezcla(C.gris, C.arena, 0.55);
 
 // Barra redonda entre dos puntos.
-const barra = (g: THREE.Object3D, a: [number, number, number], b: [number, number, number], r: number, color: string) => {
+export const barra = (g: THREE.Object3D, a: [number, number, number], b: [number, number, number], r: number, color: string) => {
 	const A = new THREE.Vector3(...a);
 	const B = new THREE.Vector3(...b);
 	const o = poner(g, new THREE.CylinderGeometry(r, r, A.distanceTo(B), 14), mat(color, {roughness: 0.4}));
@@ -18,7 +18,7 @@ const barra = (g: THREE.Object3D, a: [number, number, number], b: [number, numbe
 };
 
 // Mira hacia +x.
-const moto = (color: string = C.hondo) => {
+export const moto = (color: string = C.hondo) => {
 	const g = new THREE.Group();
 	const pintura = mat(color, {roughness: 0.3});
 	for (const x of [-9, 9]) {
@@ -63,7 +63,7 @@ const heladera = () => {
 	caja(g, 0.8, 1, 3.6, -3.9, -6, 18.6, C.gris);
 	return g;
 };
-const cajon = (color: string = mezcla(C.ladrillo, C.arena, 0.3)) => {
+export const cajon = (color: string = mezcla(C.ladrillo, C.arena, 0.3)) => {
 	const g = new THREE.Group();
 	caja(g, 9, 9, 8, 0, 0, 0, color);
 	for (const z of [1, 3.6, 6.2]) caja(g, 9.6, 9.6, 1.4, 0, 0, z, mezcla(color, C.arena, 0.35));
@@ -80,13 +80,13 @@ const rectRedondo = (w: number, h: number, r: number) => {
 	return s;
 };
 // Placa parada, con las puntas redondeadas.
-const parada = (g: THREE.Object3D, w: number, h: number, r: number, grosor: number, y: number, z: number, color: string, x = 0) => {
+export const parada = (g: THREE.Object3D, w: number, h: number, r: number, grosor: number, y: number, z: number, color: string, x = 0) => {
 	const geo = new THREE.ExtrudeGeometry(rectRedondo(w, h, r), {depth: grosor, bevelEnabled: false, curveSegments: 12});
 	geo.rotateX(Math.PI / 2);
 	return poner(g, geo, mat(color), x, y + grosor / 2, z + h / 2);
 };
 
-const telefono = () => {
+export const telefono = () => {
 	const g = new THREE.Group();
 	parada(g, 34, 60, 5, 4, 0, 0, C.tinta);
 	parada(g, 31, 57, 4, 0.4, -2.1, 1.5, C.arena);
