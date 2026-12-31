@@ -1,0 +1,39 @@
+{
+  "name": "chaco-al-toque-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render AlquileresMuestra out/alquileres-muestra.mp4 --gl=angle --concurrency=1",
+    "render:sin-placa": "remotion render AlquileresMuestra out/alquileres-muestra.mp4 --gl=swangle --concurrency=1",
+    "render:nace": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=angle --concurrency=1",
+    "render:nace:sin-placa": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=swangle --concurrency=1",
+    "render:negocios": "remotion render ParaNegocios out/para-negocios.mp4 --gl=angle --concurrency=1",
+    "render:negocios:sin-placa": "remotion render ParaNegocios out/para-negocios.mp4 --gl=swangle --concurrency=1",
+    "render:todo": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=angle --concurrency=1",
+    "render:todo:sin-placa": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=swangle --concurrency=1",
+    "render:todo-largo": "remotion render TodoEnUnLugarLargo out/todo-en-un-lugar-largo.mp4 --gl=angle --concurrency=1",
+    "render:todo-largo:sin-placa": "remotion render TodoEnUnLugarLargo out/todo-en-un-lugar-largo.mp4 --gl=swangle --concurrency=1",
+    "render:whatsapp": "remotion render PublicaPorWhatsApp out/publica-por-whatsapp.mp4 --gl=angle --concurrency=1",
+    "render:whatsapp:sin-placa": "remotion render PublicaPorWhatsApp out/publica-por-whatsapp.mp4 --gl=swangle --concurrency=1",
+    "render:2800": "remotion render MasDe2800 out/mas-de-2800-avisos.mp4 --gl=angle --concurrency=1",
+    "render:2800:sin-placa": "remotion render MasDe2800 out/mas-de-2800-avisos.mp4 --gl=swangle --concurrency=1",
+    "render:local": "remotion render UnLocal out/un-local.mp4 --gl=angle --concurrency=1",
+    "render:local:sin-placa": "remotion render UnLocal out/un-local.mp4 --gl=swangle --concurrency=1",
+    "render:terreno": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=angle --concurrency=1",
+    "render:terreno:sin-placa": "remotion render TerrenoEnCuotas out/terreno-en-cuotas.mp4 --gl=swangle --concurrency=1"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "maplibre-gl": "6.23.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.553",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/three": "0.180.0",
+    "typescript": "5.8.3"
+  }
+}

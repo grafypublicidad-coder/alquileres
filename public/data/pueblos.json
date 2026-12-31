@@ -1,0 +1,50 @@
+[
+ {
+  "nombre": "Coronel Du Graty",
+  "lng": -60.909,
+  "lat": -27.682,
+  "lado": 0
+ },
+ {
+  "nombre": "Villa Ángela",
+  "lng": -60.7165,
+  "lat": -27.5738,
+  "lado": 1
+ },
+ {
+  "nombre": "Santa Sylvina",
+  "lng": -61.1352,
+  "lat": -27.8321,
+  "lado": -1
+ },
+ {
+  "nombre": "Charata",
+  "lng": -61.1872,
+  "lat": -27.2141,
+  "lado": -1
+ },
+ {
+  "nombre": "General Pinedo",
+  "lng": -61.2838,
+  "lat": -27.3263,
+  "lado": -1
+ },
+ {
+  "nombre": "Sáenz Peña",
+  "lng": -60.4408,
+  "lat": -26.792,
+  "lado": 0
+ },
+ {
+  "nombre": "Las Breñas",
+  "lng": -61.0817,
+  "lat": -27.0897,
+  "lado": 1
+ },
+ {
+  "nombre": "Hermoso Campo",
+  "lng": -61.3442,
+  "lat": -27.6083,
+  "lado": 2
+ }
+]

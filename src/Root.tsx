@@ -1,0 +1,90 @@
+import {DURACION_TERRENO, TerrenoEnCuotas} from './TerrenoEnCuotas';
+import {DURACION_LOCAL, UnLocal} from './UnLocal';
+import {Composition} from 'remotion';
+import {AlquileresMuestra} from './AlquileresMuestra';
+import {DURACION} from './camara';
+import {DURACION_2800, MasDe2800} from './MasDe2800';
+import {DURACION_NEGOCIOS, ParaNegocios} from './ParaNegocios';
+import {DURACION_NACE, PorQueNace} from './PorQueNace';
+import {DURACION_WHATSAPP, PublicaPorWhatsApp} from './PublicaPorWhatsApp';
+import {DURACION_TODO, TodoEnUnLugar} from './TodoEnUnLugar';
+import {DURACION_TODO_LARGO, TodoEnUnLugarLargo} from './TodoEnUnLugarLargo';
+
+export const RemotionRoot = () => {
+	return (
+		<>
+		<Composition
+			id="AlquileresMuestra"
+			component={AlquileresMuestra}
+			durationInFrames={DURACION}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="PorQueNace"
+			component={PorQueNace}
+			durationInFrames={DURACION_NACE}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="ParaNegocios"
+			component={ParaNegocios}
+			durationInFrames={DURACION_NEGOCIOS}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="TodoEnUnLugar"
+			component={TodoEnUnLugar}
+			durationInFrames={DURACION_TODO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="TodoEnUnLugarLargo"
+			component={TodoEnUnLugarLargo}
+			durationInFrames={DURACION_TODO_LARGO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="PublicaPorWhatsApp"
+			component={PublicaPorWhatsApp}
+			durationInFrames={DURACION_WHATSAPP}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="MasDe2800"
+			component={MasDe2800}
+			durationInFrames={DURACION_2800}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="UnLocal"
+			component={UnLocal}
+			durationInFrames={DURACION_LOCAL}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="TerrenoEnCuotas"
+			component={TerrenoEnCuotas}
+			durationInFrames={DURACION_TERRENO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		</>
+	);
+};
