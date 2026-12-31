@@ -1,3 +1,4 @@
+import {DURACION_MUESTRA, MuestraEstudio} from './MuestraEstudio';
 import {DURACION_SIN_SORPRESAS, SinSorpresas} from './SinSorpresas';
 import {DURACION_TERRENO, TerrenoEnCuotas} from './TerrenoEnCuotas';
 import {DURACION_LOCAL, UnLocal} from './UnLocal';
@@ -90,6 +91,15 @@ export const RemotionRoot = () => {
 			id="SinSorpresas"
 			component={SinSorpresas}
 			durationInFrames={DURACION_SIN_SORPRESAS}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="MuestraEstudio"
+			component={MuestraEstudio}
+			defaultProps={{cine: true}}
+			durationInFrames={DURACION_MUESTRA}
 			fps={30}
 			width={1080}
 			height={1920}
