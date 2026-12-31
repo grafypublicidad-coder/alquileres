@@ -1,3 +1,4 @@
+import {DURACION_LOCAL, UnLocal} from './UnLocal';
 import {Composition} from 'remotion';
 import {AlquileresMuestra} from './AlquileresMuestra';
 import {DURACION} from './camara';
@@ -63,6 +64,14 @@ export const RemotionRoot = () => {
 			id="MasDe2800"
 			component={MasDe2800}
 			durationInFrames={DURACION_2800}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="UnLocal"
+			component={UnLocal}
+			durationInFrames={DURACION_LOCAL}
 			fps={30}
 			width={1080}
 			height={1920}

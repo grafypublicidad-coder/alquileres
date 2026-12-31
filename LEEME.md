@@ -68,3 +68,10 @@ Composición `MasDe2800`. Se hace con `npm run render:2800` (o `npm run render:2
 - `src/MasDe2800.tsx`: las tomas, con el guion en cuadros arriba de todo. `src/piezasAvisos.ts`: departamentos, herramientas y "la tarde mirando el celu".
 - El número "más de 2.800" es del texto de Ivan; el repositorio no tiene la fuente.
 - La ficha con precio es el monoambiente real de Du Graty de `avisos.json`. Los pines y las demás tarjetas son ilustrativos.
+
+## Video "Un local para tu emprendimiento" (33 s)
+Composición `UnLocal`. Se hace con `npm run render:local` (o `npm run render:local:sin-placa`) y sale en `out/un-local.mp4`.
+- `src/UnLocal.tsx`: las tomas, con el guion y los cuatro precios arriba de todo. `src/piezasLocales.ts`: los locales en 3D.
+- Los cuatro alquileres (Hermoso Campo, Las Breñas, Charata y Villa Ángela) salen del texto que mandó Ivan; no están en `avisos.json`.
+- Los locales son ilustrativos y su lugar en el mapa no marca la dirección del aviso. La calle verde de Las Breñas sí es General Vedia.
+- Planos nuevos de Las Breñas y Hermoso Campo: OpenStreetMap bajado de Overture Maps, armados con `herramientas/sumar-pueblo.py`.

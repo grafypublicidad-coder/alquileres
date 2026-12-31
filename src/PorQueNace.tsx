@@ -97,8 +97,10 @@ export const PorQueNace: React.FC = () => {
 	);
 };
 
-// `mover` es el recorrido de cámara: cada video pasa el suyo.
-export const Mapa: React.FC<{frame: number; cam: Camara; mover?: (frame: number) => Camara}> = ({frame, cam, mover = camara}) => {
+// `mover` es el recorrido de cámara: cada video pasa el suyo. `extra` suma planos de otros pueblos y
+// `resalte`, una calle pintada de verde (los dos son nombres de archivo de public/data; tienen que ser constantes).
+const SIN_EXTRA: string[] = [];
+export const Mapa: React.FC<{frame: number; cam: Camara; mover?: (frame: number) => Camara; extra?: string[]; resalte?: string}> = ({frame, cam, mover = camara, extra = SIN_EXTRA, resalte}) => {
 	const {width, height} = useVideoConfig();
 	const ref = useRef<HTMLDivElement>(null);
 	const {delayRender, continueRender, cancelRender} = useDelayRender();
@@ -122,9 +124,22 @@ export const Mapa: React.FC<{frame: number; cam: Camara; mover?: (frame: number)
 		const leer = (p: string) => fetch(staticFile(`data/${p}.geojson`)).then((r) => r.json());
 		const listo = new Promise((ok) => m.once('load', ok));
 		const juntar = <T extends GeoJSON.FeatureCollection>(a: T, b: T): T => ({...a, features: [...a.features, ...b.features]});
-		Promise.all([leer('chaco'), leer('calles'), leer('calles-santa-sylvina'), leer('manzanas'), leer('manzanas-santa-sylvina'), listo])
-			.then(([chaco, calles, callesSS, manzanas, manzanasSS]) => {
-				agregarCapas(m, chaco, juntar(calles, callesSS), juntar(manzanas, manzanasSS));
+		const planos = ['santa-sylvina', ...extra];
+		Promise.all([
+			leer('chaco'),
+			Promise.all(['calles', ...planos.map((p) => `calles-${p}`)].map(leer)),
+			Promise.all(['manzanas', ...planos.map((p) => `manzanas-${p}`)].map(leer)),
+			resalte ? leer(resalte) : null,
+			listo,
+		])
+			.then(([chaco, calles, manzanas, calle]) => {
+				agregarCapas(m, chaco, calles.reduce(juntar), manzanas.reduce(juntar));
+				if (calle) {
+					m.addSource('resalte', {type: 'geojson', data: calle});
+					const ancho = (k: number): maplibregl.ExpressionSpecification => ['interpolate', ['exponential', 2], ['zoom'], 12, 3 * k, 15, 15 * k, 17, 46 * k];
+					m.addLayer({id: 'resalte-borde', type: 'line', source: 'resalte', minzoom: 12, layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': C.blanco, 'line-width': ancho(1.45)}});
+					m.addLayer({id: 'resalte', type: 'line', source: 'resalte', minzoom: 12, layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': C.monte, 'line-width': ancho(1)}});
+				}
 				m.jumpTo(opcionesMapa(mover(0)));
 				m.once('idle', () => {
 					setMapa(m);
@@ -132,7 +147,7 @@ export const Mapa: React.FC<{frame: number; cam: Camara; mover?: (frame: number)
 				});
 			})
 			.catch(cancelRender);
-	}, [cancelRender, carga, continueRender, mover]);
+	}, [cancelRender, carga, continueRender, extra, mover, resalte]);
 
 	useEffect(() => {
 		if (!mapa) return;
