@@ -97,7 +97,8 @@ export const PorQueNace: React.FC = () => {
 	);
 };
 
-const Mapa: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
+// `mover` es el recorrido de cámara: cada video pasa el suyo.
+export const Mapa: React.FC<{frame: number; cam: Camara; mover?: (frame: number) => Camara}> = ({frame, cam, mover = camara}) => {
 	const {width, height} = useVideoConfig();
 	const ref = useRef<HTMLDivElement>(null);
 	const {delayRender, continueRender, cancelRender} = useDelayRender();
@@ -124,19 +125,19 @@ const Mapa: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 		Promise.all([leer('chaco'), leer('calles'), leer('calles-santa-sylvina'), leer('manzanas'), leer('manzanas-santa-sylvina'), listo])
 			.then(([chaco, calles, callesSS, manzanas, manzanasSS]) => {
 				agregarCapas(m, chaco, juntar(calles, callesSS), juntar(manzanas, manzanasSS));
-				m.jumpTo(opcionesMapa(camara(0)));
+				m.jumpTo(opcionesMapa(mover(0)));
 				m.once('idle', () => {
 					setMapa(m);
 					continueRender(carga);
 				});
 			})
 			.catch(cancelRender);
-	}, [cancelRender, carga, continueRender]);
+	}, [cancelRender, carga, continueRender, mover]);
 
 	useEffect(() => {
 		if (!mapa) return;
 		const h = delayRender('Cuadro del mapa ' + frame);
-		const c = camara(frame);
+		const c = mover(frame);
 		const alto = alturaProvincia(c.zoom);
 		mapa.setPaintProperty('provincia', 'fill-extrusion-height', alto);
 		mapa.setPaintProperty('campo', 'fill-extrusion-height', alto + 60);
@@ -152,7 +153,7 @@ const Mapa: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 		};
 		mapa.once('render', esperar);
 		mapa.triggerRepaint();
-	}, [continueRender, delayRender, frame, mapa]);
+	}, [continueRender, delayRender, frame, mapa, mover]);
 
 	return (
 		<>
@@ -162,7 +163,7 @@ const Mapa: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 	);
 };
 
-const sombraPin = (cam: Camara, c: LngLat, escala: number, piso: number) => {
+export const sombraPin = (cam: Camara, c: LngLat, escala: number, piso: number) => {
 	const lado = 0.00034 * 2 ** (14.6 - cam.zoom) * escala;
 	return proyectar(cam, [c[0] + lado * 2.1, c[1] - lado], piso);
 };
@@ -557,7 +558,7 @@ const Encabezado: React.FC<{frame: number}> = ({frame}) => {
 	);
 };
 
-const Titulo: React.FC<{frame: number; desde: number; hasta: number; panel?: boolean; letra?: number; children: React.ReactNode}> = ({frame, desde, hasta, panel, letra, children}) => {
+export const Titulo: React.FC<{frame: number; desde: number; hasta: number; panel?: boolean; letra?: number; children: React.ReactNode}> = ({frame, desde, hasta, panel, letra, children}) => {
 	if (frame < desde || frame > hasta) return null;
 	const e = interpolate(frame, [desde, desde + 12], [0, 1], {...fijo, easing: Easing.out(Easing.cubic)});
 	const s = interpolate(frame, [hasta - 7, hasta], [0, 1], {...fijo, easing: Easing.in(Easing.quad)});

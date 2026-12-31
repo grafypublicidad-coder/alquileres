@@ -5,7 +5,7 @@ const fuentes = [
 	new FontFace('Manrope', `url(${staticFile('fonts/Manrope-ExtraBold.ttf')})`, {weight: '800'}),
 	new FontFace('Inter', `url(${staticFile('fonts/Inter.ttf')})`, {weight: '100 900'}),
 ];
-Promise.all(fuentes.map((f) => f.load()))
+export const fuentesListas = Promise.all(fuentes.map((f) => f.load()))
 	.then((cargadas) => {
 		cargadas.forEach((f) => document.fonts.add(f));
 		continueRender(h);

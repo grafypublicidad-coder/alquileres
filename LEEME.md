@@ -38,3 +38,9 @@ Composición `PorQueNace`. Se hace con `npm run render:nace` (o `npm run render:
 - Las tarjetas son de muestra y no llevan datos. El único precio ($250.000) es el del monoambiente de Du Graty de `avisos.json`.
 - Los pines ordenados dentro de cada pueblo son ilustrativos, no marcan avisos reales.
 - `calles-santa-sylvina.geojson` y `manzanas-santa-sylvina.geojson`: calles de OpenStreetMap bajadas de Overture Maps, armadas con `herramientas/sumar-santa-sylvina.py`.
+
+## Video "Para inmobiliarias y concesionarias" (27 s)
+Composición `ParaNegocios`. Se hace con `npm run render:negocios` (o `npm run render:negocios:sin-placa`) y sale en `out/para-negocios.mp4`.
+- `src/ParaNegocios.tsx`: las tomas, con el guion en cuadros arriba de todo.
+- `src/piezas.ts`: locales, casas y vehículos en 3D (three.js). `src/Escena3D.tsx`: los apoya en el mapa con la misma cámara.
+- Los avisos, la página del teléfono y las fichas en los pueblos son ilustrativos: no marcan avisos reales ni llevan precios.
