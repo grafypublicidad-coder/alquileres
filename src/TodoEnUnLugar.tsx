@@ -29,13 +29,13 @@ const PREGUNTA = 794;
 const CIERRE = 852;
 
 // Punto a tantos metros al este y al norte de otro.
-const mover = (c: LngLat, este: number, norte: number): LngLat => [
+export const mover = (c: LngLat, este: number, norte: number): LngLat => [
 	c[0] + este / (111320 * Math.cos((c[1] * Math.PI) / 180)),
 	c[1] + norte / 110540,
 ];
 // La casa y el auto, en Du Graty; el terreno, en el borde; lo del campo, en los lotes de al lado.
-const LUGAR = [mover(DG, -600, -250), mover(DG, 350, -250), mover(DG, 2050, -250), mover(DG, 3150, -250), mover(DG, 4150, -250), mover(DG, 5150, -250)];
-const SUDOESTE: LngLat = [-60.982, -27.46];
+export const LUGAR = [mover(DG, -600, -250), mover(DG, 350, -250), mover(DG, 2050, -250), mover(DG, 3150, -250), mover(DG, 4150, -250), mover(DG, 5150, -250)];
+export const SUDOESTE: LngLat = [-60.982, -27.46];
 
 const TOMAS: Toma[] = [
 	{f: 20, c: DG, z: 15.0, p: 57, b: -8, gb: 0.25, gz: 0.004, cy: 1130},
@@ -73,12 +73,12 @@ const PUEBLOS: {nombre: string; c: LngLat; b: number; desde: number; hasta: numb
 	{nombre: 'Villa Ángela', c: VA, b: 16, desde: 709, hasta: MAS, llega: 710},
 ];
 
-const mez = (a: number, b: number, t: number) => a + (b - a) * t;
-const suave = Easing.bezier(0.45, 0, 0.2, 1);
-const rebote = (t: number) => interpolate(t, [0, 11], [0, 1], {...fijo, easing: Easing.out(Easing.back(1.7))});
+export const mez = (a: number, b: number, t: number) => a + (b - a) * t;
+export const suave = Easing.bezier(0.45, 0, 0.2, 1);
+export const rebote = (t: number) => interpolate(t, [0, 11], [0, 1], {...fijo, easing: Easing.out(Easing.back(1.7))});
 
 // ---- Tarjetas de muestra: sin precios ni datos. Las ocho primeras terminan como fichas en Du Graty ----
-const TARJETAS: {cat: Rubro; v: number; g: number; x: number; y: number; r: number}[] = [
+export const TARJETAS: {cat: Rubro; v: number; g: number; x: number; y: number; r: number}[] = [
 	{cat: 0, v: 0, g: 0, x: 250, y: 800, r: -9},
 	{cat: 1, v: 4, g: 1, x: 850, y: 900, r: 8},
 	{cat: 4, v: 0, g: 3, x: 300, y: 1290, r: 6},
@@ -90,7 +90,7 @@ const TARJETAS: {cat: Rubro; v: number; g: number; x: number; y: number; r: numb
 	{cat: 4, v: 1, g: 8, x: 500, y: 2120, r: 5},
 ];
 // Dónde se paran las fichas en cada pueblo, en metros sobre la pantalla (derecha, fondo). Orden ilustrativo.
-const SITIOS = [
+export const SITIOS = [
 	{x: -620, y: 370},
 	{x: 20, y: 510},
 	{x: 650, y: 330},
@@ -246,13 +246,13 @@ export const TodoEnUnLugar: React.FC = () => {
 	);
 };
 
-const Entra: React.FC<{frame: number; desde: number; children: React.ReactNode}> = ({frame, desde, children}) => {
+export const Entra: React.FC<{frame: number; desde: number; children: React.ReactNode}> = ({frame, desde, children}) => {
 	const e = interpolate(frame, [desde, desde + 10], [0, 1], {...fijo, easing: Easing.out(Easing.back(1.5))});
 	return <span style={{display: 'inline-block', opacity: Math.min(1, e * 1.4), translate: `0px ${(1 - e) * 60}px`}}>{children}</span>;
 };
 
 // Un pin arriba de cada ficha.
-const ALTURA_PIN = [200, 130, 130, 160, 215, 150];
+export const ALTURA_PIN = [200, 130, 130, 160, 215, 150];
 const PinesFichas: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 	const cerca = interpolate(cam.zoom, [12.6, 13.8], [0, 1], fijo) * (frame < CASA + 8 ? interpolate(frame, [40, 50], [1, 0], fijo) : 1);
 	if (cerca <= 0) return null;
@@ -281,8 +281,8 @@ const PinesFichas: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 };
 
 // Sáenz Peña queda afuera: es solo referencia de precios.
-const REGIONALES = todos.filter((p) => p.nombre !== 'Sáenz Peña');
-const PRINCIPALES = ['Coronel Du Graty', 'Villa Ángela', 'Santa Sylvina', 'Charata'];
+export const REGIONALES = todos.filter((p) => p.nombre !== 'Sáenz Peña');
+export const PRINCIPALES = ['Coronel Du Graty', 'Villa Ángela', 'Santa Sylvina', 'Charata'];
 
 const PinesPueblos: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 	const lejos = interpolate(cam.zoom, [10.4, 11.4], [1, 0], fijo);
@@ -354,14 +354,14 @@ const PinesPueblos: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 // ---- Grupos y estados: mensajes y círculos que pasan de largo, con los avisos en el medio ----
 const GRIS = mezcla(C.arena, C.gris, 0.25);
 const barra = (w: number, alto = 18): React.CSSProperties => ({width: w, height: alto, borderRadius: alto, background: GRIS});
-const Persona: React.FC<{lado: number; tono: string}> = ({lado, tono}) => (
+export const Persona: React.FC<{lado: number; tono: string}> = ({lado, tono}) => (
 	<svg width={lado} height={lado} viewBox="0 0 40 40" style={{display: 'block', flexShrink: 0}}>
 		<circle cx="20" cy="20" r="20" fill={mezcla(tono, C.blanco, 0.6)} />
 		<circle cx="20" cy="15.5" r="6.5" fill={tono} />
 		<path d="M7.5 35 A13 12 0 0 1 32.5 35 A20 20 0 0 1 7.5 35 Z" fill={tono} />
 	</svg>
 );
-const Mensaje: React.FC<{i: number}> = ({i}) => {
+export const Mensaje: React.FC<{i: number}> = ({i}) => {
 	const mio = i % 3 === 1;
 	return (
 		<div style={{display: 'flex', gap: 16, alignItems: 'flex-end', flexDirection: mio ? 'row-reverse' : 'row'}}>
@@ -383,7 +383,7 @@ const Mensaje: React.FC<{i: number}> = ({i}) => {
 		</div>
 	);
 };
-const EstadoRedondo: React.FC<{i: number}> = ({i}) => (
+export const EstadoRedondo: React.FC<{i: number}> = ({i}) => (
 	<div style={{position: 'relative', width: 190, height: 190}}>
 		<svg width={190} height={190} viewBox="0 0 100 100" style={{position: 'absolute'}}>
 			<circle cx="50" cy="50" r="48" fill={C.blanco} />
@@ -394,7 +394,7 @@ const EstadoRedondo: React.FC<{i: number}> = ({i}) => (
 		</div>
 	</div>
 );
-const FONDO: {tipo: 'm' | 'e'; x: number; y: number}[] = Array.from({length: 17}, (_, k) => ({
+export const FONDO: {tipo: 'm' | 'e'; x: number; y: number}[] = Array.from({length: 17}, (_, k) => ({
 	tipo: k % 3 === 2 ? 'e' : 'm',
 	x: k % 3 === 2 ? [90, 800, 440][Math.floor(k / 3) % 3] : [40, 420, 130, 360][k % 4],
 	y: 620 + k * 215,
@@ -494,7 +494,7 @@ const Tarjetas: React.FC<{frame: number; cam: Camara}> = ({frame, cam}) => {
 	);
 };
 
-const Nombre: React.FC<{frame: number; nombre: string; desde: number; hasta: number}> = ({frame, nombre, desde, hasta}) => {
+export const Nombre: React.FC<{frame: number; nombre: string; desde: number; hasta: number}> = ({frame, nombre, desde, hasta}) => {
 	const {fps} = useVideoConfig();
 	if (frame < desde || frame > hasta) return null;
 	const e = spring({frame: frame - desde, fps, config: {damping: 14, mass: 0.6}});
@@ -535,7 +535,7 @@ const Encabezado: React.FC<{frame: number}> = ({frame}) => {
 };
 
 // Pregunta: una lupa recorre los rubros. Cierre: la misma tarjeta se queda con el logo.
-const ORDEN: Rubro[] = [0, 1, 2, 4, 5, 3];
+export const ORDEN: Rubro[] = [0, 1, 2, 4, 5, 3];
 const Final: React.FC<{frame: number}> = ({frame}) => {
 	const {fps} = useVideoConfig();
 	if (frame < PREGUNTA) return null;

@@ -131,12 +131,12 @@ export const camioneta = (color: string = C.monte) => {
 	return g;
 };
 
-export const cartelVenta = () => {
+export const cartelVenta = (texto = 'EN VENTA') => {
 	const g = new THREE.Group();
 	caja(g, 1.2, 1.2, 17, -9, 0, 0, C.ladrillo);
 	caja(g, 1.2, 1.2, 17, 9, 0, 0, C.ladrillo);
 	caja(g, 25, 1.4, 9.4, 0, 0, 9, C.blanco);
-	const t = cartel('EN VENTA', 23.6, 8, C.hondo, C.blanco);
+	const t = cartel(texto, 23.6, 8, C.hondo, C.blanco);
 	t.position.set(0, -0.9, 13.7);
 	g.add(t);
 	return g;

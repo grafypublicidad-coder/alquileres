@@ -4,6 +4,7 @@ import {DURACION} from './camara';
 import {DURACION_NEGOCIOS, ParaNegocios} from './ParaNegocios';
 import {DURACION_NACE, PorQueNace} from './PorQueNace';
 import {DURACION_TODO, TodoEnUnLugar} from './TodoEnUnLugar';
+import {DURACION_TODO_LARGO, TodoEnUnLugarLargo} from './TodoEnUnLugarLargo';
 
 export const RemotionRoot = () => {
 	return (
@@ -36,6 +37,14 @@ export const RemotionRoot = () => {
 			id="TodoEnUnLugar"
 			component={TodoEnUnLugar}
 			durationInFrames={DURACION_TODO}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="TodoEnUnLugarLargo"
+			component={TodoEnUnLugarLargo}
+			durationInFrames={DURACION_TODO_LARGO}
 			fps={30}
 			width={1080}
 			height={1920}

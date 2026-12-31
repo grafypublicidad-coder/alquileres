@@ -50,3 +50,8 @@ Composición `ParaNegocios`. Se hace con `npm run render:negocios` (o `npm run r
 Composición `TodoEnUnLugar`. Se hace con `npm run render:todo` (o `npm run render:todo:sin-placa`) y sale en `out/todo-en-un-lugar.mp4`.
 - `src/TodoEnUnLugar.tsx`: las tomas, con el guion en cuadros arriba de todo.
 - `src/piezasCampo.ts`: las piezas 3D del campo (cosechadora, tractor, hacienda, contratista y lotes).
+
+## Video "Todo en un lugar", versión larga (43 s)
+Composición `TodoEnUnLugarLargo`. Se hace con `npm run render:todo-largo` (o `npm run render:todo-largo:sin-placa`) y sale en `out/todo-en-un-lugar-largo.mp4`.
+- `src/TodoEnUnLugarLargo.tsx`: las tomas, con el guion en cuadros arriba de todo. Comparte tarjetas y piezas con la versión de 30 s.
+- Los avisos, los pines y el teléfono son ilustrativos: no marcan avisos reales ni llevan precios.

@@ -304,6 +304,96 @@ const mContratista = () => {
 };
 export const MAQUETAS = [mCasa, mAuto, mTerreno, mMaquinaria, mHacienda, mContratista];
 
+// ---- Maquetas de la versión larga ----
+const lCasa = () => {
+	const g = mCasa();
+	const v = cartelVenta('SE ALQUILA');
+	v.position.z = 6;
+	return en(g, v, -32, -24, 1.05), g;
+};
+const lTerreno = () => {
+	const g = mTerreno();
+	const s = new THREE.Group();
+	s.position.z = 6.6;
+	g.add(s);
+	// Ladrillos y arena, listos para construir
+	for (let z = 0; z < 5; z++) for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) caja(s, 3.1, 4.6, 1.8, -29 + i * 3.4, -12 + j * 5, z * 2, (i + z + j) % 3 ? C.ladrillo : mezcla(C.ladrillo, C.hondo, 0.5));
+	poner(s, new THREE.ConeGeometry(8, 7, 28).rotateX(Math.PI / 2), mat(mezcla(C.solClaro, C.ladrillo, 0.2)), 24, -10, 3.5);
+	return g;
+};
+const lSembradora = () => {
+	const {g, s} = base(TIERRA);
+	const surcos = Array.from({length: 17}, (_, j) => poner(s, new THREE.BoxGeometry(1, 1.3, 1.1), mat(mezcla(C.ladrillo, C.tinta, 0.25)), 0, -29 + j * 3.4, 0.8));
+	// Brotes que quedan detrás de la sembradora
+	const brotes: THREE.Object3D[] = [];
+	const geo = new THREE.ConeGeometry(0.75, 2.6, 6).rotateX(Math.PI / 2);
+	const verde = mat(C.monte);
+	for (let i = 0; i < 30; i++) for (let j = 0; j < 17; j++) brotes.push(poner(s, geo, verde, -46 + i * 3.1, -29 + j * 3.4, 2.4));
+	const tren = new THREE.Group();
+	const tr = tractor(C.hondo);
+	tr.scale.setScalar(1.75);
+	tr.position.x = 32;
+	const se = sembradora();
+	se.scale.setScalar(1.75);
+	tren.add(se, tr);
+	tren.position.set(0, -2, 0.6);
+	s.add(tren);
+	g.userData.mover = (t: number) => {
+		const x = -22 + t * 0.2;
+		tren.position.x = x;
+		tr.userData.rodar(x / 1.75);
+		surcos.forEach((o) => {
+			o.scale.x = Math.max(0.01, x + 42);
+			o.position.x = (-48 + x - 6) / 2;
+		});
+		brotes.forEach((o) => {
+			const e = Math.min(1, Math.max(0, (x - 12 - o.position.x) / 8));
+			o.visible = e > 0;
+			o.scale.setScalar(Math.max(0.01, e));
+		});
+	};
+	return g;
+};
+const ternero = (i: number) => {
+	const v = vaca(i);
+	// Más cortito y cabezón que una vaca
+	v.scale.set(0.8, 0.95, 1);
+	return v;
+};
+const lTerneros = () => {
+	const {g, s} = base(PASTO);
+	alambrado(s, [[-46, -33], [-46, 33], [46, 33], [46, -33]], 9);
+	alambrado(s, [[-46, -33], [46, -33]], 6);
+	const mo = molino();
+	en(s, mo, 33, 21, 1.05);
+	en(s, arbol(1.7), -37, 23);
+	const vs = ([[-29, -16, -0.3, 1.25], [-4, -20, 0.25, 1.25], [22, -17, 3.5, 1.25], [-17, 1, 0.4, 1.2], [10, -1, 3.0, 1.2], [34, 0, 3.6, 1.15]] as const).map(([x, y, r, e], i) => {
+		const v = ternero(i);
+		en(s, v, x, y, e, r);
+		return v;
+	});
+	const madre = vaca(1);
+	en(s, madre, -4, 20, 1.65, -0.15);
+	g.userData.mover = (t: number) => {
+		[...vs, madre].forEach((v) => v.userData.cabecear(t * 1.3));
+		mo.userData.girar(t);
+	};
+	return g;
+};
+const lCosecha = () => {
+	const g = mMaquinaria();
+	const cortar = g.userData.mover;
+	const p = persona();
+	p.position.z = 6.6;
+	en(g, p, -30, -27, 2, 0.1);
+	g.userData.mover = (t: number) => {
+		cortar(t);
+		p.userData.saludar(t);
+	};
+	return g;
+};
+export const MAQUETAS_LARGO = [lCasa, mAuto, lTerreno, lSembradora, lTerneros, lCosecha];
+
 // Lotes sembrados alrededor de las maquetas del campo, con los bordes esfumados sobre el mapa.
 export const lotes = (ancho: number, fondo: number, libres: [number, number][]) => {
 	const W = 4096;
