@@ -41,14 +41,44 @@ export const CATEGORIAS: {nombre: string; tonos: [string, string, string]; icono
 	},
 ];
 
-export const Icono: React.FC<{cat: Categoria; lado: number; color?: string}> = ({cat, lado, color}) => (
+// Rubros del campo. Van aparte para no cambiar las cuatro categorías de los videos anteriores.
+export type Rubro = Categoria | 4 | 5;
+export const RUBROS: typeof CATEGORIAS = [
+	...CATEGORIAS,
+	{
+		nombre: 'Maquinaria',
+		tonos: [C.sol, C.naranja, C.hondo],
+		icono: (c) => (
+			<g fill={mezcla(c, C.ladrillo, 0.35)}>
+				<path d="M36 50 V37 H49 L52 47 H64 V55 H36 Z M40 41 V47 H48 L46.5 41 Z" fillRule="evenodd" />
+				<rect x="58" y="39" width="3" height="9" />
+				<circle cx="43" cy="56" r="8" stroke={C.blanco} strokeWidth="1.8" />
+				<circle cx="61" cy="59" r="5" stroke={C.blanco} strokeWidth="1.8" />
+			</g>
+		),
+	},
+	{
+		nombre: 'Hacienda',
+		tonos: [mezcla(C.monte, C.solClaro, 0.5), C.monte, mezcla(C.monte, C.tinta, 0.6)],
+		icono: (c) => (
+			<g fill={c}>
+				<path d="M40 43 C35 43 33 40 33 36 C36 39 39 39 42 39 H58 C61 39 64 39 67 36 C67 40 65 43 60 43 C60 50 58 54 56.5 58 C55.5 63 44.5 63 43.5 58 C42 54 40 50 40 43 Z" />
+				<ellipse cx="50" cy="59" rx="6.5" ry="4.2" fill={C.blanco} />
+				<circle cx="45.5" cy="48" r="1.8" fill={C.blanco} />
+				<circle cx="54.5" cy="48" r="1.8" fill={C.blanco} />
+			</g>
+		),
+	},
+];
+
+export const Icono: React.FC<{cat: Rubro; lado: number; color?: string}> = ({cat, lado, color}) => (
 	<svg width={lado} height={lado} viewBox="31 31 38 38" style={{display: 'block', flexShrink: 0}}>
-		{CATEGORIAS[cat].icono(color ?? CATEGORIAS[cat].tonos[1])}
+		{RUBROS[cat].icono(color ?? RUBROS[cat].tonos[1])}
 	</svg>
 );
 
 // La "foto" del aviso: un dibujo simple de lo que se ofrece.
-export const Foto: React.FC<{cat: Categoria; v: number}> = ({cat, v}) => {
+export const Foto: React.FC<{cat: Rubro; v: number}> = ({cat, v}) => {
 	const id = `f${cat}${v}`;
 	const cielo = [mezcla(C.solClaro, C.blanco, 0.35), mezcla(C.sol, C.arena, 0.45), mezcla(C.naranja, C.arena, 0.55)][v % 3];
 	const pared = [C.blanco, C.arena, mezcla(C.naranja, C.arena, 0.4)][v % 3];
@@ -111,6 +141,39 @@ export const Foto: React.FC<{cat: Categoria; v: number}> = ({cat, v}) => {
 					<path d="M52 146 L86 108 H222 L256 146" fill="none" stroke={C.ladrillo} strokeWidth="3" />
 					{v % 2 ? <path d="M196 128 V92 M196 96 m-24 0 a24 22 0 1 1 48 0 a24 16 0 1 1 -48 0" fill={C.monte} stroke={C.monte} strokeWidth="6" /> : null}
 				</g>
+			) : cat === 4 ? (
+				<g>
+					{[0, 1, 2, 3].map((k) => (
+						<path key={k} d={`M${-20 + k * 90} 210 L${70 + k * 52} 150`} stroke={mezcla(C.monte, C.sol, 0.45)} strokeWidth="9" />
+					))}
+					<ellipse cx="150" cy="184" rx="112" ry="9" fill={alfa(C.tinta, 0.28)} />
+					<rect x="212" y="66" width="9" height="42" rx="3" fill={C.tinta} />
+					<path d="M96 150 V104 H172 L184 100 H240 Q250 100 250 112 V150 Z" fill={chapa} />
+					<path d="M92 108 V48 H164 L176 108 Z" fill={chapa} />
+					<path d="M103 100 V59 H156 L164 100 Z" fill={mezcla(C.monte, C.blanco, 0.65)} />
+					<rect x="84" y="42" width="90" height="11" rx="5" fill={mezcla(chapa, C.tinta, 0.25)} />
+					<circle cx="112" cy="146" r="40" fill={C.tinta} />
+					<circle cx="112" cy="146" r="19" fill={C.sol} />
+					<circle cx="230" cy="160" r="26" fill={C.tinta} />
+					<circle cx="230" cy="160" r="12" fill={C.sol} />
+				</g>
+			) : cat === 5 ? (
+				<g>
+					<ellipse cx="146" cy="184" rx="100" ry="8" fill={alfa(C.tinta, 0.25)} />
+					<g fill={mezcla(C.ladrillo, C.tinta, 0.25)}>
+						<rect x="82" y="130" width="15" height="52" rx="5" />
+						<rect x="104" y="130" width="15" height="52" rx="5" />
+						<rect x="172" y="130" width="15" height="52" rx="5" />
+						<rect x="194" y="130" width="15" height="52" rx="5" />
+						<path d="M76 92 Q62 110 68 146" fill="none" stroke={C.ladrillo} strokeWidth="6" strokeLinecap="round" />
+					</g>
+					<path d="M74 92 Q74 80 90 80 H200 Q220 80 222 100 L214 142 Q180 156 90 148 Q72 130 74 92 Z" fill={C.ladrillo} />
+					<path d="M96 80 Q108 112 140 104 Q160 98 154 80 Z" fill={C.blanco} opacity={v % 2 ? 0 : 0.9} />
+					<path d="M204 84 L226 62 H250 L262 96 Q262 106 250 106 H232 L214 118 Z" fill={C.blanco} />
+					<path d="M226 64 L212 58 L222 74 Z M248 62 L262 54 L256 72 Z" fill={C.ladrillo} />
+					<ellipse cx="254" cy="99" rx="9" ry="7" fill={mezcla(C.naranja, C.blanco, 0.5)} />
+					<circle cx="240" cy="78" r="3.6" fill={C.tinta} />
+				</g>
 			) : (
 				<g>
 					<ellipse cx="150" cy="182" rx="98" ry="8" fill={alfa(C.tinta, 0.25)} />
@@ -130,7 +193,7 @@ const GRIS = mezcla(C.arena, C.gris, 0.22);
 export const AW = 300;
 export const AH = 352;
 
-export const Aviso: React.FC<{cat: Categoria; v: number; sombra?: string}> = ({cat, v, sombra}) => (
+export const Aviso: React.FC<{cat: Rubro; v: number; sombra?: string}> = ({cat, v, sombra}) => (
 	<div
 		style={{
 			width: AW,

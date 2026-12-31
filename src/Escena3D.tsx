@@ -13,7 +13,7 @@ export type Pieza = {
 	escala: number; // metros por unidad
 	giro: number; // grados
 };
-export type Estado = {crece: number; sube: number; giro?: number} | null; // null = no se ve
+export type Estado = {crece: number; sube: number; giro?: number; t?: number} | null; // null = no se ve; t = cuadro propio, para piezas que se mueven
 
 const D = 1.5 * ALTO;
 const RADIO = 6378137;
@@ -72,6 +72,7 @@ export const Escena3D: React.FC<{cam: Camara; piezas: Pieza[]; estado: (p: Pieza
 			o.visible = e !== null && e.crece > 0.001;
 			if (!e || !o.visible) continue;
 			hay = true;
+			if (e.t !== undefined) o.userData.mover?.(e.t);
 			o.position.set(
 				((p.c[0] - cam.center[0]) * Math.PI * RADIO * cos) / 180,
 				(mercY(p.c[1]) - mercY(cam.center[1])) * RADIO * cos,

@@ -3,11 +3,11 @@
 import * as THREE from 'three';
 import {C, mezcla} from './marca';
 
-const mat = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.75, ...extra});
-const VIDRIO = mezcla(C.tinta, C.arena, 0.22);
-const VIDRIO_CLARO = mezcla(C.monte, C.blanco, 0.68);
+export const mat = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.75, ...extra});
+export const VIDRIO = mezcla(C.tinta, C.arena, 0.22);
+export const VIDRIO_CLARO = mezcla(C.monte, C.blanco, 0.68);
 
-const poner = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => {
+export const poner = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0) => {
 	const o = new THREE.Mesh(geo, m);
 	o.position.set(x, y, z);
 	o.castShadow = true;
@@ -16,11 +16,11 @@ const poner = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, 
 	return o;
 };
 // Caja apoyada en z.
-const caja = (g: THREE.Object3D, w: number, d: number, h: number, x: number, y: number, z: number, color: string) =>
+export const caja = (g: THREE.Object3D, w: number, d: number, h: number, x: number, y: number, z: number, color: string) =>
 	poner(g, new THREE.BoxGeometry(w, d, h), mat(color), x, y, z + h / 2);
 
 // Perfil (x, z) estirado a lo ancho (y), con bordes redondeados.
-const perfil = (pts: [number, number][], ancho: number, bisel = 0.35) => {
+export const perfil = (pts: [number, number][], ancho: number, bisel = 0.35) => {
 	const s = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, z)));
 	const geo = new THREE.ExtrudeGeometry(s, {depth: ancho - bisel * 2, bevelEnabled: bisel > 0, bevelSize: bisel, bevelThickness: bisel, bevelSegments: 3});
 	geo.translate(0, 0, -(ancho - bisel * 2) / 2);
@@ -89,7 +89,7 @@ export const arbol = (alto = 1) => {
 	return g;
 };
 
-const ruedas = (g: THREE.Object3D, xs: number[], ancho: number, r: number) => {
+export const ruedas = (g: THREE.Object3D, xs: number[], ancho: number, r: number) => {
 	for (const x of xs)
 		for (const l of [-1, 1]) {
 			poner(g, new THREE.CylinderGeometry(r, r, 1.9, 28), mat(C.tinta), x, l * (ancho / 2 - 0.5), r);

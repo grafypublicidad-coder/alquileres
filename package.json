@@ -9,7 +9,9 @@
     "render:nace": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=angle --concurrency=1",
     "render:nace:sin-placa": "remotion render PorQueNace out/por-que-nace-muestra.mp4 --gl=swangle --concurrency=1",
     "render:negocios": "remotion render ParaNegocios out/para-negocios.mp4 --gl=angle --concurrency=1",
-    "render:negocios:sin-placa": "remotion render ParaNegocios out/para-negocios.mp4 --gl=swangle --concurrency=1"
+    "render:negocios:sin-placa": "remotion render ParaNegocios out/para-negocios.mp4 --gl=swangle --concurrency=1",
+    "render:todo": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=angle --concurrency=1",
+    "render:todo:sin-placa": "remotion render TodoEnUnLugar out/todo-en-un-lugar.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
