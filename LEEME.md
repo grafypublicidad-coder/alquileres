@@ -1,0 +1,33 @@
+# Chaco Al Toque · Muestra del video de alquileres (15 s)
+
+Proyecto Remotion. Video vertical 1080 x 1920, 30 fps, 15 s, sin sonido.
+Mapa 3D con MapLibre (sin claves ni servicios pagos): la provincia del Chaco como maqueta,
+y en cada pueblo las manzanas en relieve armadas con las calles reales de OpenStreetMap.
+
+## Hacer el video
+    npm install
+    npm run render
+Sale en `out/alquileres-muestra.mp4`. Para verlo y tocarlo en vivo: `npm run studio`.
+
+Si no puede bajar el Chrome de Remotion (remotion.media), bajar el "chrome-headless-shell" de
+Chrome for Testing (storage.googleapis.com/chrome-for-testing-public/<versión>/linux64/chrome-headless-shell-linux64.zip)
+y renderizar con `--browser-executable=<ruta>/chrome-headless-shell`.
+
+Si la computadora no tiene placa de video y `--gl=angle` da error de WebGL, usar
+`npm run render:sin-placa` (el mismo dibujo, hecho por el procesador; tarda más).
+
+## Qué hay
+- `src/AlquileresMuestra.tsx`: el video (mapa, pines, tarjetas, cierre).
+- `src/camara.ts`: el recorrido de la cámara, cuadro por cuadro.
+- `src/maqueta.ts`: el relieve (lotes, sombras y cuadrícula del campo). La forma de las manzanas y las calles es real; la altura de los lotes y los tonos del campo son decorativos.
+- `src/marca.ts`: colores y letras de la marca.
+- `public/data/avisos.json`: los avisos reales que muestra (precios pedidos por mes, en pesos).
+- `public/data/calles.geojson` y `manzanas.geojson`: calles de OpenStreetMap de Du Graty, Charata, Villa Ángela y Sáenz Peña, y las manzanas armadas a partir de ellas.
+- `public/data/chaco.geojson`: contorno de la provincia (Natural Earth, dominio público).
+- `public/logo/`: logos de Chaco Al Toque. `public/fonts/`: Manrope ExtraBold e Inter (licencia OFL).
+
+## Reglas de contenido (no cambiar)
+- Precios: avisos concretos, tal cual el aviso, en pesos. Nada de promedios, nada de redondear para arriba.
+- Nombrar varios pueblos y cerrar con "¿Y en tu pueblo, cuánto sale?".
+- "Fuente: avisos publicados" solo al final. Dejar visible "© OpenStreetMap" (lo pide la licencia).
+- No mencionar inteligencia artificial.

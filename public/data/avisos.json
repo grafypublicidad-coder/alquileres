@@ -1,0 +1,69 @@
+{
+ "fuente": "Avisos publicados en Facebook Marketplace y grupos de compra-venta, relevados el 28 de diciembre de 2026. Son precios PEDIDOS por mes, en pesos. No son promedios ni precios de cierre.",
+ "escenas": [
+  {
+   "pueblo": "Coronel Du Graty",
+   "lng": -60.909,
+   "lat": -27.682,
+   "avisos": [
+    {
+     "tipo": "Monoambiente",
+     "detalle": "Cocina-comedor, dormitorio y baño, a 2 cuadras de la municipalidad",
+     "precio": 250000
+    }
+   ]
+  },
+  {
+   "pueblo": "Charata",
+   "lng": -61.1872,
+   "lat": -27.2141,
+   "avisos": [
+    {
+     "tipo": "Departamento",
+     "detalle": "1 dormitorio, cocina comedor, a 4 cuadras de la terminal",
+     "precio": 190000
+    },
+    {
+     "tipo": "Departamento amueblado",
+     "detalle": "1 dormitorio, con aire acondicionado",
+     "precio": 420000
+    }
+   ]
+  },
+  {
+   "pueblo": "Villa Ángela",
+   "lng": -60.7165,
+   "lat": -27.5738,
+   "avisos": [
+    {
+     "tipo": "Monoambiente",
+     "detalle": "A estrenar",
+     "precio": 170000
+    },
+    {
+     "tipo": "Departamento",
+     "detalle": "2 dormitorios, patio con parrilla y cochera",
+     "precio": 410000
+    }
+   ]
+  },
+  {
+   "pueblo": "Sáenz Peña",
+   "lng": -60.4408,
+   "lat": -26.792,
+   "avisos": [
+    {
+     "tipo": "Departamento",
+     "detalle": "A 3 cuadras de la UNCAUS, 1 dormitorio, luz y agua aparte",
+     "precio": 300000
+    }
+   ]
+  }
+ ],
+ "otros_pueblos_para_nombrar": [
+  "Santa Sylvina",
+  "General Pinedo",
+  "Las Breñas",
+  "Hermoso Campo"
+ ]
+}
