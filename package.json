@@ -35,7 +35,9 @@
     "render:algodon": "remotion render Algodon out/algodon.mp4 --gl=angle --concurrency=1",
     "render:algodon:sin-placa": "remotion render Algodon out/algodon.mp4 --gl=swangle --concurrency=1",
     "render:uncaus": "remotion render AlquilarUncaus out/alquilar-uncaus.mp4 --gl=angle --concurrency=1",
-    "render:uncaus:sin-placa": "remotion render AlquilarUncaus out/alquilar-uncaus.mp4 --gl=swangle --concurrency=1"
+    "render:uncaus:sin-placa": "remotion render AlquilarUncaus out/alquilar-uncaus.mp4 --gl=swangle --concurrency=1",
+    "render:contratistas": "remotion render Contratistas out/contratistas.mp4 --gl=angle --concurrency=1",
+    "render:contratistas:sin-placa": "remotion render Contratistas out/contratistas.mp4 --gl=swangle --concurrency=1"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",

@@ -1,3 +1,4 @@
+import {Contratistas, DURACION_CONTRATISTAS} from './Contratistas';
 import {AlquilarUncaus, DURACION_UNCAUS} from './AlquilarUncaus';
 import {Algodon, DURACION_ALGODON} from './Algodon';
 import {AlquilarCharataVilla, DURACION_ALQUILAR} from './AlquilarCharataVilla';
@@ -154,6 +155,14 @@ export const RemotionRoot = () => {
 			id="AlquilarUncaus"
 			component={AlquilarUncaus}
 			durationInFrames={DURACION_UNCAUS}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="Contratistas"
+			component={Contratistas}
+			durationInFrames={DURACION_CONTRATISTAS}
 			fps={30}
 			width={1080}
 			height={1920}

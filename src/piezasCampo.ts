@@ -25,7 +25,7 @@ export const en = (g: THREE.Object3D, o: THREE.Object3D, x: number, y: number, e
 	g.add(o);
 	return o;
 };
-const rueda = (g: THREE.Object3D, x: number, y: number, r: number, ancho: number, llanta: string = C.sol) => {
+export const rueda = (g: THREE.Object3D, x: number, y: number, r: number, ancho: number, llanta: string = C.sol) => {
 	const e = new THREE.Group();
 	e.position.set(x, y, r);
 	poner(e, new THREE.CylinderGeometry(r, r, ancho, 30), mat(C.tinta));

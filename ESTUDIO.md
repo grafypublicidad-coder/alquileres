@@ -80,3 +80,11 @@ Look de "Alquilar cerca de la UNCAUS" (`AlquilarUncaus`), hecho cuando Ivan pidi
 - `torres`: un piso cada $50.000 desde cero, así las alturas son proporcionales a los precios.
 - Atribución obligatoria: "© OpenStreetMap, Overture Maps".
 - Voz en `public/voz/uncaus.wav`, hecha con tramos exactos (`inicio-fin:cuadro`, medidos con silencedetect): 0-1.353:6 1.723-3.567:62 4.094-6.577:136 6.875-8.366:226 8.584-10.21:283 10.679-12.117:352 12.305-13.348:404 13.719-15.019:450 15.466-16.598:512 16.788-18.646:556 19.174-21.535:640 21.856-23.268:718 23.812-24.188:786 24.429-26.182:806 26.62-27.766:878 28.078-30.743:924 31.263-32.007:1026 32.339-33.93:1062 (total 1180).
+
+## Máquinas en primer plano y chapas (`src/piezasContratista.ts`)
+Look de "Contratistas: que te encuentren" (`Contratistas`): mañana naranja (`sol` y `manana`), cámara baja pegada a la máquina y textos en chapas inclinadas, como calcomanías, sin velo claro detrás.
+- Máquinas nuevas: `pulverizadora`, `enrolladora` con `rollo` y `topadora` (orugas que corren). Todas miran a +x y tienen `userData.rodar`.
+- `chapa(...)` es el cartel que mira a cámara. Lleva `alphaTest` para que el cielo y el desenfoque no lo laven.
+- `pagina` es una sola escena con cuatro poses de cámara (`PAGINA`). La página, las ubicaciones y los "Disponible" son de ejemplo y el video lo dice.
+- `Barrida` marca los cambios de tema; los demás cortes son secos.
+- Voz en `public/voz/contratistas.wav`, tramos exactos: 0-1.05:8 1.49-2.68:56 2.77-3.743:98 3.875-4.617:136 4.822-5.687:172 5.867-6.564:210 7.09-8.868:252 9.172-11.652:320 12.21-13.562:414 13.72-14.591:466 14.76-16.089:506 16.615-18.792:564 19.18-20.348:646 20.681-21.931:698 22.264-23.363:752 23.609-25.675:802 26.206-27.184:884 27.457-28.381:926 28.7-30.503:970 31.048-32.037:1044 32.246-33.234:1086 33.72-36.262:1136 36.519-39.497:1222 40.029-40.773:1336 41.116-41.822:1372 42.091-42.707:1402 (total 1480).
